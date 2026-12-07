@@ -12,10 +12,16 @@ export const revalidate = 3600;
 export async function generateMetadata(): Promise<Metadata> {
   const cms = await getCmsPage("python-dlya-detej") as unknown as Record<string, unknown>;
   return buildPageMetadata(cms, {
-    title: "Python для детей онлайн — TirSkix Academy",
+    title: "Курс Python для детей онлайн с нуля — TirSkix Academy",
     description:
-      "Обучение Python для детей 10–18 лет онлайн. Учим через реальные проекты и задачи — не через скучные учебники. Первый урок бесплатно.",
-    keywords: ["Python для детей", "изучить Python ребёнку", "курс Python для школьников", "Python онлайн дети"],
+      "Курс Python для детей 10–18 лет онлайн с нуля. Реальные проекты, задачи и живой ментор вместо скучной теории. Первый урок бесплатно.",
+    keywords: [
+      "Python для детей",
+      "курс Python для школьников",
+      "Python с нуля для детей",
+      "обучение Python онлайн детям",
+      "изучить Python ребёнку",
+    ],
     canonical: "https://tirskix-academy.com/python-dlya-detej",
   });
 }

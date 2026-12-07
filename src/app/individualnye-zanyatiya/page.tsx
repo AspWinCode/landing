@@ -12,9 +12,16 @@ export const revalidate = 3600;
 export async function generateMetadata(): Promise<Metadata> {
   const cms = await getCmsPage("individualnye-zanyatiya") as unknown as Record<string, unknown>;
   return buildPageMetadata(cms, {
-    title: "Индивидуальные занятия по программированию — TirSkix Academy",
+    title: "Репетитор по программированию для ребёнка онлайн — TirSkix Academy",
     description:
-      "Индивидуальные уроки программирования для детей 10–18 лет онлайн. Python, подготовка к ОГЭ/ЕГЭ, алгоритмы. Под запрос и темп ребёнка.",
+      "Индивидуальные занятия по программированию для детей 10–18 лет онлайн. Репетитор Python, подготовка к ОГЭ/ЕГЭ, алгоритмы и помощь с проектами.",
+    keywords: [
+      "репетитор по программированию для ребёнка",
+      "индивидуальные занятия по программированию",
+      "репетитор Python для школьника",
+      "программирование для детей индивидуально",
+      "подготовка к ОГЭ по информатике индивидуально",
+    ],
     canonical: "https://tirskix-academy.com/individualnye-zanyatiya",
   });
 }

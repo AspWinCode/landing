@@ -3,7 +3,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { Clock } from "@phosphor-icons/react/dist/ssr";
 import { getPortalPosts, getCmsPage } from "@/lib/portal";
 import { buildPageMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 
@@ -14,6 +13,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata(cms, {
     title: "Блог — TirSkix Academy",
     description: "Статьи о программировании для детей: как выбрать язык, с чего начать, как подготовиться к ОГЭ и ЕГЭ, истории учеников и советы родителям.",
+    keywords: [
+      "блог о программировании для детей",
+      "Python для школьников",
+      "как выбрать программирование ребёнку",
+      "подготовка к ОГЭ по информатике",
+      "советы родителям о программировании",
+    ],
     canonical: "https://tirskix-academy.com/blog",
   });
 }

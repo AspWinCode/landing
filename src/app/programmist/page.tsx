@@ -11,16 +11,16 @@ export const revalidate = 3600;
 export async function generateMetadata(): Promise<Metadata> {
   const cms = await getCmsPage("programmist") as unknown as Record<string, unknown>;
   return buildPageMetadata(cms, {
-    title: "Программист — курс Python для детей и подростков с 6 класса | TirSkix Academy",
+    title: "Python с 6 класса — курс программирования для школьников | TirSkix Academy",
     description:
-      "Базовая программа Python для детей и подростков с 6 класса и её усложнённая версия «Программист: анализ данных» (NumPy, Pandas). Онлайн-курс TirSkix Academy. Пробный урок бесплатно.",
+      "Курс программирования на Python для школьников с 6 класса: основы языка, реальные проекты и анализ данных на NumPy и Pandas. Онлайн, пробный урок бесплатно.",
     keywords: [
-      "Python для детей",
-      "курс Python для подростков",
-      "программирование для подростков",
+      "Python с 6 класса",
+      "программирование 6 класс",
+      "курс Python для школьников",
+      "Python для подростков с нуля",
+      "анализ данных для школьников",
       "обучение Python онлайн школьникам",
-      "анализ данных для детей",
-      "программирование Python 6 класс",
     ],
     canonical: "https://tirskix-academy.com/programmist",
   });
