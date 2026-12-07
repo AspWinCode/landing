@@ -2,8 +2,8 @@ import Link from "next/link";
 import { buttonClass } from "@/components/ui/Button";
 import { Tag, ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
-const DEFAULT_HEADING = "Специальные предложения";
-const DEFAULT_SUBHEADING = "Актуальные акции для новых и существующих учеников TirSkix Academy.";
+const DEFAULT_HEADING = "Познакомьтесь с академией";
+const DEFAULT_SUBHEADING = "На первом занятии ментор поможет выбрать направление по уровню и интересам ребёнка.";
 
 const DEFAULT_PROMOS = [
   {
@@ -14,22 +14,7 @@ const DEFAULT_PROMOS = [
     href: "/besplatnyj-probnyj-urok",
     highlight: true,
   },
-  {
-    badge: "Пакетная оплата",
-    title: "Скидка при оплате на 3 месяца",
-    desc: "Оплатите сразу три месяца обучения — получите скидку. Подходит для всех треков и форматов.",
-    cta: "Узнать условия",
-    href: "/kontakty",
-    highlight: false,
-  },
-  {
-    badge: "Для друзей",
-    title: "Приведи друга — получи бонус",
-    desc: "Если ваш ребёнок приведёт друга в TirSkix Academy — оба получат приятный бонус к следующему месяцу обучения.",
-    cta: "Подробнее",
-    href: "/kontakty",
-    highlight: false,
-  },
+
 ];
 
 interface PromoItem {
@@ -48,7 +33,12 @@ interface PromosSectionProps {
 }
 
 export function PromosSection({ heading, subheading, items }: PromosSectionProps) {
-  const displayPromos = (items && items.length > 0 ? items : DEFAULT_PROMOS).map((item, i) => ({
+  const allowedItems = items?.filter(({ badge, title, desc, cta }) =>
+    !/скидк|промокод|пакетная оплата|приведи друга|бонус к следующему месяцу/iu.test(
+      [badge, title, desc, cta].join(" "),
+    ),
+  );
+  const displayPromos = (allowedItems?.length ? allowedItems : DEFAULT_PROMOS).map((item, i) => ({
     badge: item.badge || DEFAULT_PROMOS[i]?.badge || "",
     title: item.title || DEFAULT_PROMOS[i]?.title || "",
     desc: item.desc || DEFAULT_PROMOS[i]?.desc || "",
@@ -65,7 +55,7 @@ export function PromosSection({ heading, subheading, items }: PromosSectionProps
             <Tag size={18} weight="fill" className="text-[var(--color-brand)]" />
           </div>
           <span className="text-sm font-semibold text-[var(--color-brand)] uppercase tracking-wide">
-            Акции и предложения
+            Первое занятие
           </span>
         </div>
         <h2 className="text-3xl md:text-4xl font-extrabold text-[var(--color-text-primary)] mb-3">
@@ -75,7 +65,7 @@ export function PromosSection({ heading, subheading, items }: PromosSectionProps
           {subheading || DEFAULT_SUBHEADING}
         </p>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className={`grid gap-6 ${displayPromos.length === 1 ? "max-w-xl" : "md:grid-cols-3"}`}>
           {displayPromos.map((promo, i) => (
             <div
               key={i}
