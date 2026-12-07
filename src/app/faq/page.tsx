@@ -91,11 +91,7 @@ const SECTIONS: FaqSection[] = [
       },
       {
         q: "Можно ли оплачивать помесячно?",
-        a: "Да, мы работаем с помесячной оплатой. Также доступны пакеты на несколько месяцев — они выгоднее.",
-      },
-      {
-        q: "Есть ли скидки?",
-        a: "Да. Скидки при оплате пакетом на несколько месяцев. Уточняйте у менеджера при записи.",
+        a: "Да, мы работаем с помесячной оплатой. Также доступны пакеты на несколько месяцев.",
       },
     ],
   },
@@ -120,9 +116,20 @@ const SECTIONS: FaqSection[] = [
 
 export default async function FaqPage() {
   const cms = await getCmsPage("faq");
-  const cmsSections = Array.isArray(cms.sections) && cms.sections.length > 0
+  const sections = Array.isArray(cms.sections) && cms.sections.length > 0
     ? (cms.sections as FaqSection[])
     : SECTIONS;
+  const cmsSections = sections
+    .map((section) => ({
+      ...section,
+      items: (section.items || [])
+        .filter(({ q, a }) => !/скидк|промокод/iu.test(`${q} ${a}`))
+        .map((item) => ({
+          ...item,
+          a: item.a.replace("пакеты на несколько месяцев — они выгоднее", "пакеты на несколько месяцев"),
+        })),
+    }))
+    .filter(({ items }) => items.length > 0);
 
   const jsonLd = {
     "@context": "https://schema.org",
