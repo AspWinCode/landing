@@ -68,7 +68,7 @@ const DIRECTIONS = [
     emoji: "📗",
     title: "Подготовка к ОГЭ",
     subtitle: "гибкий старт · 9 класс",
-    desc: "Разбираем все 21 задание КИМ: теория, Python-программирование, базы данных, алгоритмы. Прийти можно за год, за два или за несколько месяцев до экзамена.",
+    desc: "Разбираем все 16 заданий ОГЭ по формату ФИПИ 2027 года: теория, алгоритмы и практика на компьютере. Прийти можно за год, за два или за несколько месяцев до экзамена.",
     href: "/podgotovka-k-oge-po-informatike",
     color: "var(--color-track-kodeks)",
     tags: ["ОГЭ", "Python", "Алгоритмы", "КИМ"],
@@ -79,10 +79,10 @@ const DIRECTIONS = [
     emoji: "📒",
     title: "Подготовка к ЕГЭ",
     subtitle: "10–11 класс · Информатика",
-    desc: "Все 27 заданий нового формата ЕГЭ (на компьютере). Особый акцент на 2 часть и задание 27 — программирование на Python.",
+    desc: "Разбираем 27 заданий компьютерного ЕГЭ по формату ФИПИ 2027 года, включая программирование и задание № 27.",
     href: "/podgotovka-k-ege-po-informatike",
     color: "var(--color-track-technolab)",
-    tags: ["ЕГЭ", "Python", "Алгоритмы", "2 часть"],
+    tags: ["ЕГЭ", "Python", "Алгоритмы", "Задание № 27"],
     forWhom: "Ученики 10–11 класса",
     result: "80–98 баллов",
   },
@@ -128,7 +128,16 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
 
 export default async function DirectionsPage() {
   const cms = await getCmsPage('napravleniya-razrabotki');
-  const directions = Array.isArray(cms.directions) && cms.directions.length > 0 ? cms.directions as typeof DIRECTIONS : DIRECTIONS;
+  const savedDirections = Array.isArray(cms.directions) && cms.directions.length > 0 ? cms.directions as typeof DIRECTIONS : DIRECTIONS;
+  const directions = savedDirections.map((direction) => {
+    if (direction.title === "Подготовка к ОГЭ" && direction.desc === "Разбираем все 21 задание КИМ: теория, Python-программирование, базы данных, алгоритмы. Прийти можно за год, за два или за несколько месяцев до экзамена.") {
+      return { ...direction, desc: "Разбираем все 16 заданий ОГЭ по формату ФИПИ 2027 года: теория, алгоритмы и практика на компьютере. Прийти можно за год, за два или за несколько месяцев до экзамена." };
+    }
+    if (direction.title === "Подготовка к ЕГЭ" && direction.desc === "Все 27 заданий нового формата ЕГЭ (на компьютере). Особый акцент на 2 часть и задание 27 — программирование на Python.") {
+      return { ...direction, desc: "Разбираем 27 заданий компьютерного ЕГЭ по формату ФИПИ 2027 года, включая программирование и задание № 27.", tags: direction.tags.map((tag) => tag === "2 часть" ? "Задание № 27" : tag) };
+    }
+    return direction;
+  });
 
   const jsonLd = {
     "@context": "https://schema.org",
