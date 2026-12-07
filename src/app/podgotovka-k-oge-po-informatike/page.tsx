@@ -111,7 +111,7 @@ export default async function OgePage() {
                 9 класс · Информатика
               </span>
               <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border-2 text-xs font-semibold" style={{ borderColor: "var(--color-track-kodeks)", color: "var(--color-track-kodeks)" }}>
-                4 200 ₽ (4 000 ₽ со скидкой) · абонемент
+                4 200 ₽ · абонемент
               </span>
             </div>
             <h1 className="text-4xl md:text-5xl font-extrabold text-[var(--color-text-primary)] leading-tight mb-5">
