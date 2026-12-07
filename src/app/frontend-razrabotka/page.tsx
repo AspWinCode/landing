@@ -120,7 +120,7 @@ export default async function FrontendPage() {
             </nav>
 
             <div className="flex flex-wrap gap-2 mb-6">
-              {["с ~7 класса", "Мини-группа / Индивидуально", "Можно с нуля", "4 900 ₽, без скидки"].map((tag) => (
+              {["с ~7 класса", "Мини-группа / Индивидуально", "Можно с нуля", "4 900 ₽"].map((tag) => (
                 <span key={tag} className="text-xs font-semibold px-3 py-1.5 rounded-full"
                   style={{ background: "color-mix(in srgb, var(--color-track-kodeks) 12%, transparent)", color: "var(--color-track-kodeks)" }}>
                   {tag}
