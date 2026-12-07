@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata(cms, {
     title: "Курсы подготовки к ЕГЭ по информатике онлайн — TirSkix Academy",
     description:
-      "Курсы подготовки к ЕГЭ по информатике онлайн для 10–11 класса. Python, алгоритмы, теория вероятностей в ИТ. Цель — от 80 до 98 баллов.",
+      "Курсы подготовки к ЕГЭ по информатике онлайн для 10–11 класса. Разбираем 27 заданий компьютерного экзамена и практикуемся по формату ФИПИ 2027 года.",
     keywords: [
       "курсы подготовки к ЕГЭ по информатике",
       "подготовка к ЕГЭ по информатике курсы онлайн",
@@ -33,7 +33,7 @@ const jsonLd = {
   description: "Онлайн-курс подготовки к ЕГЭ по информатике для учеников 10–11 класса",
   provider: { "@type": "EducationalOrganization", name: "TirSkix Academy", url: "https://tirskix-academy.com/" },
   educationalLevel: "10–11 класс",
-  teaches: "Python, алгоритмы, теория информации, сети, базы данных, дискретная математика",
+  teaches: "Python, алгоритмы, теория информации, электронные таблицы, сети, логика",
   courseMode: "online",
   inLanguage: "ru",
   audience: { "@type": "EducationalAudience", educationalRole: "student" },
@@ -47,20 +47,20 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
 
 const BLOCKS = [
   {
-    title: "Задания 1–9",
+    title: "Кодирование и логика",
     subtitle: "Теория и системы счисления",
     items: ["Кодирование и декодирование", "Системы счисления — перевод", "Логические выражения и схемы", "Алгоритмы с трассировкой"],
     color: "var(--color-track-technolab)",
   },
   {
-    title: "Задания 10–19",
+    title: "Данные и сети",
     subtitle: "Работа с данными",
-    items: ["Табличные процессоры", "Базы данных и SQL", "Сети и IP-адресация", "Теория вероятностей в ИТ"],
+    items: ["Табличные процессоры", "Поиск и обработка данных", "Сети и IP-адресация", "Работа с файлами"],
     color: "var(--color-track-kodeks)",
   },
   {
-    title: "Задания 20–27",
-    subtitle: "Python — 2 часть",
+    title: "Алгоритмы и код",
+    subtitle: "Задания по программированию",
     items: ["Написание программ по условию", "Алгоритмы поиска и сортировки", "Рекурсия и динамика", "Задание 27 — программирование с нуля"],
     color: "var(--color-brand)",
   },
@@ -80,23 +80,27 @@ const FAQ = [
   },
   {
     q: "ЕГЭ по информатике теперь только на компьютере — это сложнее?",
-    a: "Мы готовим именно к компьютерному формату: все задания разбираем в IDE, ученики привыкают к среде и не теряют баллы на технических деталях.",
+    a: "Мы готовим именно к компьютерному формату: используем редактор кода, электронные таблицы и другие инструменты, которые нужны для конкретного задания.",
   },
   {
     q: "Нужен ли Python до начала занятий?",
     a: "Желательно иметь базу. Если её нет — рекомендуем сначала пройти несколько месяцев на ступени Программист, затем перейти к подготовке к ЕГЭ.",
   },
   {
-    q: "Задание 27 — реально написать за 3,5 часа?",
-    a: "Да, при правильной подготовке. Мы специально тренируем скорость: типовые задания 27 разбираем до автоматизма.",
+    q: "Что изменилось в задании № 27 в 2027 году?",
+    a: "ФИПИ изменил формат записи ответа: в 2027 году в ответе нужно указать два числа. На пробниках тренируем не только решение, но и правильную запись ответа.",
   },
 ];
 
 export default async function EgePage() {
   const cms = await getCmsPage('podgotovka-k-ege-po-informatike');
-  const blocks = Array.isArray(cms.blocks) && cms.blocks.length > 0 ? cms.blocks as typeof BLOCKS : BLOCKS;
+  const savedBlocks = Array.isArray(cms.blocks) ? cms.blocks as typeof BLOCKS : [];
+  const blocks = savedBlocks.length > 0 && !savedBlocks.some(({ subtitle }) => subtitle?.includes("2 часть"))
+    ? savedBlocks : BLOCKS;
   const results = Array.isArray(cms.results) && cms.results.length > 0 ? cms.results as typeof RESULTS : RESULTS;
-  const faq = Array.isArray(cms.faq) && cms.faq.length > 0 ? cms.faq as typeof FAQ : FAQ;
+  const faq = Array.isArray(cms.faq) && cms.faq.length > 0
+    ? (cms.faq as typeof FAQ).map((item) => item.q === "Задание 27 — реально написать за 3,5 часа?" ? FAQ[3] : item)
+    : FAQ;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -127,7 +131,7 @@ export default async function EgePage() {
               <span style={{ color: "var(--color-track-technolab)" }}>по информатике</span>
             </h1>
             <p className="text-lg text-[var(--color-text-secondary)] leading-relaxed mb-8">
-              Разбираем все 27 заданий КИМ: от теории информации до сложного программирования.
+              Готовим к компьютерному ЕГЭ по информатике по формату ФИПИ 2027 года: 27 заданий, 3 часа 55 минут на весь экзамен.
               Наша ученица сдала на 98 баллов и поступила в МФТИ без вступительных.
             </p>
             <div className="flex flex-wrap gap-4">
@@ -163,7 +167,7 @@ export default async function EgePage() {
               Программа по блокам
             </h2>
             <p className="text-[var(--color-text-secondary)] text-center mb-10 max-w-xl mx-auto">
-              Покрываем все 27 заданий. Особый акцент на 2 части — там самые весомые баллы.
+              Разбираем все 27 заданий: от теории и работы с файлами до написания программ.
             </p>
             <div className="grid md:grid-cols-3 gap-6">
               {blocks.map((b) => (

@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata(cms, {
     title: "Бесплатный пробный урок — TirSkix Academy",
     description:
-      "Запишитесь на бесплатный пробный урок по программированию для ребёнка 10–18 лет. Ответим в течение часа. Без обязательств.",
+      "Запишитесь на бесплатный пробный урок по программированию для школьников с 3 класса. Ответим в течение часа. Без обязательств.",
     canonical: "https://tirskix-academy.com/besplatnyj-probnyj-urok",
   });
 }
