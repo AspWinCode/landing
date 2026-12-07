@@ -10,6 +10,7 @@ import { getStoredUtm } from "@/lib/utm";
 const TRACKS = [
   { value: "", label: "Не знаю — помогите выбрать" },
   { value: "game-studio", label: "🌱 Новичок (с 3 класса)" },
+  { value: "roblox", label: "Roblox Studio (с 5 класса)" },
   { value: "programmist", label: "🐍 Программист — Python (с 6 класса)" },
   { value: "ekspert", label: "⚙️ Эксперт — Git, ООП, алгоритмы (7–8 класс)" },
   { value: "oge", label: "📗 Подготовка к ОГЭ" },
@@ -50,8 +51,10 @@ const inputClass = (hasError: boolean) =>
       : "border-[var(--color-border)] hover:border-[var(--color-border-strong)]"
   );
 
-export function TrialForm() {
-  const [fields, setFields] = useState({ name: "", contact: "", track: "", message: "" });
+export function TrialForm({ initialTrack = "" }: { initialTrack?: "" | "roblox" } = {}) {
+  const [fields, setFields] = useState({
+    name: "", contact: "", track: initialTrack as string, message: "",
+  });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -62,7 +65,7 @@ export function TrialForm() {
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     if (!startedRef.current) {
       startedRef.current = true;
-      trackEvent("form_start", { form: "trial" });
+      trackEvent("form_start", { form: "trial", track: fields.track || "unspecified" });
     }
     setFields((f) => ({ ...f, [k]: e.target.value }));
     if (errors[k]) setErrors((err) => ({ ...err, [k]: "" }));
@@ -90,6 +93,11 @@ export function TrialForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...fields,
+          // Retain the existing CRM category. Include the specific request in the lead.
+          track: fields.track === "roblox" ? "game-studio" : fields.track,
+          message: fields.track === "roblox"
+            ? ["Направление: Roblox Studio", fields.message.trim()].filter(Boolean).join("\n")
+            : fields.message,
           _hp: hpRef.current?.value ?? "",
           ...getStoredUtm(),
         }),
@@ -238,7 +246,7 @@ export function TrialForm() {
           </span>
         ) : (
           <span className="flex items-center gap-2">
-            Записаться на пробный урок
+            {fields.track === "roblox" ? "Записаться на урок Roblox" : "Записаться на пробный урок"}
             <ArrowRight size={20} weight="bold" className="transition-transform group-hover:translate-x-1" />
           </span>
         )}

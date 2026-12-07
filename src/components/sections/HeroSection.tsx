@@ -32,7 +32,7 @@ export function HeroSection({
   h1 = "Программирование, которое растёт",
   h1Accent = "вместе с ребёнком",
   subtitle = "С 3 класса — от первых проектов и игровой разработки до Python, алгоритмов, Backend/Frontend и подготовки к экзаменам. Подбираем направление по знаниям и способностям ребёнка и показываем родителю прогресс на каждом шаге.",
-  bullets = ["Диагностика перед началом", "Еженедельный дайджест + ежемесячный отчёт", "Бесплатный пробный урок, 1 час"],
+  bullets = ["Диагностика перед началом", "Еженедельный дайджест + ежемесячный отчёт", "Бесплатный пробный урок: 45 минут онлайн"],
   ctaPrimary = "Оставить заявку",
   ctaSecondary = "Узнать о треках",
   rightImageUrl,
@@ -68,7 +68,7 @@ export function HeroSection({
             </p>
 
             <ul className="flex flex-col sm:flex-row gap-3 sm:gap-6 mb-10 text-sm text-[var(--color-text-muted)]">
-              {bullets.map((item) => (
+              {bullets.map((item) => item === "Бесплатный пробный урок, 1 час" ? "Бесплатный пробный урок: 45 минут онлайн" : item).map((item) => (
                 <li key={item} className="flex items-center gap-2">
                   <CheckCircle size={16} weight="fill" className="text-[var(--color-track-studio)] shrink-0" />
                   {item}

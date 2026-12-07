@@ -38,7 +38,7 @@ const FORMATS = [
   },
   {
     icon: Users,
-    title: "КодАрена",
+    title: "Командные задачи в академии",
     desc: "Еженедельные командные задачи внутри академии. Ученики решают задачи в парах и небольших группах.",
     href: "/aktivnosti",
     color: "var(--color-track-kodeks)",
@@ -85,7 +85,12 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
 
 export default async function ActivitiesPage() {
   const cms = await getCmsPage('aktivnosti');
-  const formats = Array.isArray(cms.formats) && cms.formats.length > 0 ? cms.formats as typeof FORMATS : FORMATS;
+  const savedFormats = Array.isArray(cms.formats) && cms.formats.length > 0 ? cms.formats as typeof FORMATS : FORMATS;
+  const formats = savedFormats.map((format) =>
+    format.title === "КодАрена" && format.desc?.startsWith("Еженедельные командные задачи внутри академии")
+      ? { ...format, title: "Командные задачи в академии" }
+      : format,
+  );
   const jamsPast = Array.isArray(cms.jams_past) && cms.jams_past.length > 0 ? cms.jams_past as typeof JAMS_PAST : JAMS_PAST;
   return (
     <>
@@ -111,6 +116,28 @@ export default async function ActivitiesPage() {
               Джемы, олимпиады, командные задачи и открытые уроки.
               Учёба — это хорошо, но соревнования делают её незабываемой.
             </p>
+          </div>
+        </section>
+
+        <section className="py-12" aria-labelledby="irkutsk-kodarena">
+          <div className="container max-w-5xl">
+            <article className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 md:p-8 shadow-[var(--shadow-card)]">
+              <p className="mb-2 text-sm font-semibold text-[var(--color-brand)]">Городской турнир · Иркутск</p>
+              <h2 id="irkutsk-kodarena" className="mb-3 text-2xl md:text-3xl font-extrabold text-[var(--color-text-primary)]">
+                КодАрена на Иркутской компьютериаде — 2027
+              </h2>
+              <p className="mb-4 text-[var(--color-text-secondary)]">
+                Индивидуальный турнир по стратегическому программированию для учеников 5–11 классов. Команда и опыт программирования не нужны.
+              </p>
+              <ul className="mb-5 space-y-2 text-sm text-[var(--color-text-secondary)]">
+                <li><strong>Заявки:</strong> по 16 января 2027 года включительно.</li>
+                <li><strong>Первый онлайн-тур:</strong> 17 января, 14:00–16:00 по Иркутску.</li>
+                <li><strong>Очный финал:</strong> школа № 65 (пер. 8 Марта, 1). Дату объявят отдельно.</li>
+              </ul>
+              <Link href="https://kompyuteriada.eduirk.ru/index.php?Itemid=192&id=34&layout=blog&option=com_content&view=category" className={buttonClass("primary", "lg", "inline-flex")}>
+                Условия участия <ArrowRight size={18} />
+              </Link>
+            </article>
           </div>
         </section>
 
@@ -193,7 +220,7 @@ export default async function ActivitiesPage() {
               Хотите участвовать?
             </h2>
             <p className="text-[var(--color-text-secondary)] mb-8">
-              Мероприятия открыты для учеников TirSkix Academy.
+              Внутренние мероприятия открыты для учеников TirSkix Academy.
               Запишитесь на пробный урок — и присоединяйтесь к следующему джему.
             </p>
             <Link href="/besplatnyj-probnyj-urok" className={buttonClass("primary", "lg", "group inline-flex")}>

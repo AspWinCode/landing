@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata(cms, {
     title: "Бесплатный пробный урок — TirSkix Academy",
     description:
-      "Запишитесь на бесплатный пробный урок по программированию для ребёнка 10–18 лет. Ответим в течение часа. Без обязательств.",
+      "Запишитесь на бесплатный пробный урок по программированию для школьников с 3 класса. Ответим в течение часа. Без обязательств.",
     canonical: "https://tirskix-academy.com/besplatnyj-probnyj-urok",
   });
 }
@@ -52,7 +52,12 @@ const FAQ = [
   },
 ];
 
-export default async function TrialPage() {
+export default async function TrialPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ track?: string | string[] }>;
+}) {
+  const isRobloxTrial = (await searchParams).track === "roblox";
   const cms = await getCmsPage('besplatnyj-probnyj-urok');
   const benefits = Array.isArray(cms.benefits) && cms.benefits.length > 0 ? cms.benefits as typeof BENEFITS : BENEFITS;
   const stats = Array.isArray(cms.stats) && cms.stats.length > 0 ? cms.stats as typeof STATS : STATS;
@@ -132,14 +137,14 @@ export default async function TrialPage() {
               </div>
 
               {/* Right: form card */}
-              <div className="bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] shadow-[var(--shadow-card-hover)] p-8 lg:sticky lg:top-24">
+              <div id="trial-form" className="scroll-mt-24 bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] shadow-[var(--shadow-card-hover)] p-8 lg:sticky lg:top-24">
                 <h2 className="text-xl font-extrabold text-[var(--color-text-primary)] mb-1">
-                  Записаться на пробный урок
+                  {isRobloxTrial ? "Запись на бесплатный урок Roblox" : "Записаться на пробный урок"}
                 </h2>
                 <p className="text-sm text-[var(--color-text-muted)] mb-6">
                   Заполните форму — ответим в течение часа
                 </p>
-                <TrialForm />
+                <TrialForm key={isRobloxTrial ? "roblox" : "general"} initialTrack={isRobloxTrial ? "roblox" : ""} />
               </div>
             </div>
           </div>
