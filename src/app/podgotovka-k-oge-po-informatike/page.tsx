@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata(cms, {
     title: "Курсы подготовки к ОГЭ по информатике — TirSkix Academy",
     description:
-      "Курсы подготовки к ОГЭ по информатике онлайн для 9 класса. Разбор всех заданий, Python и алгоритмы, пробные варианты. Результат от 15/21.",
+      "Курсы подготовки к ОГЭ по информатике онлайн для 9 класса. Разбор 16 заданий по формату ФИПИ 2027 года: алгоритмы, Python и компьютерная часть. Пробные варианты.",
     keywords: [
       "курсы подготовки к ОГЭ по информатике",
       "курс по ОГЭ информатика",
@@ -33,7 +33,7 @@ const jsonLd = {
   description: "Онлайн-курс подготовки к ОГЭ по информатике для учеников 8–9 класса",
   provider: { "@type": "EducationalOrganization", name: "TirSkix Academy", url: "https://tirskix-academy.com/" },
   educationalLevel: "9 класс",
-  teaches: "Алгоритмы, Python, системы счисления, базы данных, теория информации",
+  teaches: "Кодирование информации, логика, алгоритмы, системы счисления, офисные приложения, Python",
   courseMode: "online",
   inLanguage: "ru",
   audience: { "@type": "EducationalAudience", educationalRole: "student" },
@@ -46,12 +46,12 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
 ]);
 
 const TOPICS = [
-  { num: "01–03", title: "Теория информации", desc: "Кодирование, системы счисления, перевод чисел" },
-  { num: "04–06", title: "Алгоритмы", desc: "Блок-схемы, циклы, ветвления, трассировка" },
-  { num: "07–11", title: "Python-задания", desc: "Написание программ на Python — задания КИМ 2 части" },
-  { num: "12–15", title: "Базы данных и сети", desc: "SQL-запросы, топология сетей, адресация" },
-  { num: "16–18", title: "Спредшиты и офис", desc: "Формулы электронных таблиц, граф-задачи" },
-  { num: "19–21", title: "Сложные задачи", desc: "Задания 2 части повышенной сложности с разбором" },
+  { num: "01–03", title: "Информация и логика", desc: "Объём текста, декодирование и логические условия" },
+  { num: "04–06", title: "Модели и алгоритмы", desc: "Графы и таблицы, команды исполнителя и анализ программ" },
+  { num: "07–10", title: "Интернет, схемы и числа", desc: "Адреса в Интернете, поисковые запросы, пути по схеме и системы счисления" },
+  { num: "11–12", title: "Файлы и папки", desc: "Поиск информации в файлах и подсчёт файлов по условию" },
+  { num: "13–14", title: "Офисные приложения", desc: "Презентация или текстовый документ, работа с электронными таблицами" },
+  { num: "15–16", title: "Программирование", desc: "Алгоритм для исполнителя и программа на языке программирования, например на Python" },
 ];
 
 const RESULTS = [
@@ -68,7 +68,7 @@ const FAQ = [
   },
   {
     q: "Нужно ли знать Python до начала занятий?",
-    a: "Нет. Мы разбираем Python с нуля в контексте заданий ОГЭ. Нашим ученикам этого достаточно для 2 части.",
+    a: "Нет. Мы разбираем Python с нуля в контексте заданий ОГЭ. Для второй части также тренируем работу с файлами и офисными приложениями.",
   },
   {
     q: "Сколько занятий в неделю?",
@@ -82,7 +82,11 @@ const FAQ = [
 
 export default async function OgePage() {
   const cms = await getCmsPage('podgotovka-k-oge-po-informatike');
-  const topics = Array.isArray(cms.topics) && cms.topics.length > 0 ? cms.topics as typeof TOPICS : TOPICS;
+  const cmsTopics = Array.isArray(cms.topics) ? cms.topics as typeof TOPICS : [];
+  // Ignore saved topic lists from the outdated exam format.
+  const topics = cmsTopics.length > 0 && !cmsTopics.some(({ num }) =>
+    /\b(?:1[7-9]|2[01])\b/.test(num),
+  ) ? cmsTopics : TOPICS;
   const results = Array.isArray(cms.results) && cms.results.length > 0 ? cms.results as typeof RESULTS : RESULTS;
   const faq = Array.isArray(cms.faq) && cms.faq.length > 0 ? cms.faq as typeof FAQ : FAQ;
   return (
@@ -115,8 +119,8 @@ export default async function OgePage() {
               <span style={{ color: "var(--color-track-kodeks)" }}>по информатике</span>
             </h1>
             <p className="text-lg text-[var(--color-text-secondary)] leading-relaxed mb-8">
-              Разбираем все 21 задание КИМ: от кодирования информации до Python-программирования.
-              Наша ученица Арина сдала на 19/21 с нуля за 6 месяцев.
+              Готовим к ОГЭ по информатике по формату ФИПИ 2027 года: 16 заданий, максимум 21 первичный балл, 150 минут на выполнение.
+              Наша ученица Арина набрала 19 из 21 первичного балла после 6 месяцев подготовки с нуля.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link href="/besplatnyj-probnyj-urok" className={buttonClass("primary", "lg", "group inline-flex")}>
@@ -151,7 +155,7 @@ export default async function OgePage() {
               Что разбираем
             </h2>
             <p className="text-[var(--color-text-secondary)] text-center mb-10 max-w-xl mx-auto">
-              Программа построена по структуре КИМ ОГЭ 2024–2025. Покрываем каждое задание.
+              Разбираем задания обеих частей экзамена. Задания 11–16 выполняются на компьютере.
             </p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {topics.map((t) => (
@@ -173,7 +177,7 @@ export default async function OgePage() {
             </h2>
             <div className="space-y-3">
               {[
-                "Знает структуру всех 21 задания и типовые ловушки",
+                "Знает структуру всех 16 заданий и типичные ошибки",
                 "Пишет программы на Python для 2 части ОГЭ",
                 "Решает задания на скорость — укладывается в регламент",
                 "Проходит минимум 5 пробных вариантов перед экзаменом",
