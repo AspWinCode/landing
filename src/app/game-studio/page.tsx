@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { TrackPage } from "@/components/tracks/TrackPage";
+import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { buttonClass } from "@/components/ui/Button";
 import { TRACKS, type TrackData } from "@/lib/tracks";
 import { getCmsPage } from "@/lib/portal";
 import { buildPageMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
@@ -57,6 +59,27 @@ export default async function GameStudioPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Header />
       <main>
+        <section id="roblox" aria-labelledby="roblox-title" className="scroll-mt-24 py-10 md:py-14">
+          <div className="container">
+            <div className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-6 md:p-10">
+              <p className="mb-2 text-sm font-semibold text-[var(--color-brand)]">С 5 класса · 45 минут онлайн</p>
+              <h2 id="roblox-title" className="mb-3 text-2xl font-extrabold text-[var(--color-text-primary)] md:text-3xl">
+                Бесплатный пробный урок в Roblox Studio
+              </h2>
+              <p className="mb-5 max-w-2xl text-[var(--color-text-secondary)]">
+                Ребёнок попробует создать и проверить простую игровую механику. Например, сделать блок лавы, который срабатывает при касании. Ментор поможет выбрать уровень: знакомство со Studio или программирование на Luau.
+              </p>
+              <TrackedLink
+                href="/besplatnyj-probnyj-urok?track=roblox#trial-form"
+                eventName="cta_click"
+                eventParams={{ location: "roblox_trial_card", track: "roblox" }}
+                className={buttonClass("primary", "lg", "h-auto max-w-full whitespace-normal text-center")}
+              >
+                Записаться на бесплатный урок Roblox
+              </TrackedLink>
+            </div>
+          </div>
+        </section>
         <TrackPage track={pageTrack} />
       </main>
       <Footer />
