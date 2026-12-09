@@ -130,9 +130,9 @@ export default async function ActivitiesPage() {
                 Индивидуальный турнир по стратегическому программированию для учеников 5–11 классов. Команда и опыт программирования не нужны.
               </p>
               <ul className="mb-5 space-y-2 text-sm text-[var(--color-text-secondary)]">
-                <li><strong>Заявки:</strong> по 16 января 2027 года включительно.</li>
-                <li><strong>Первый онлайн-тур:</strong> 17 января, 14:00–16:00 по Иркутску.</li>
-                <li><strong>Очный финал:</strong> школа № 65 (пер. 8 Марта, 1). Дату объявят отдельно.</li>
+                <li><strong>Заявки:</strong> по 15 января 2027 года включительно.</li>
+                <li><strong>Старт онлайн-турнира:</strong> 17 января 2027 года.</li>
+                <li><strong>Очный финал:</strong> дату и место объявят отдельно.</li>
               </ul>
               <Link href="https://kompyuteriada.eduirk.ru/index.php?Itemid=192&id=34&layout=blog&option=com_content&view=category" className={buttonClass("primary", "lg", "inline-flex")}>
                 Условия участия <ArrowRight size={18} />
