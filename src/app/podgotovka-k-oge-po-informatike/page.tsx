@@ -193,6 +193,16 @@ export default async function OgePage() {
           </div>
         </section>
 
+        <section className="py-12" aria-labelledby="oge-materials">
+          <div className="container max-w-3xl">
+            <h2 id="oge-materials" className="text-2xl md:text-3xl font-extrabold text-[var(--color-text-primary)] mb-3">Материалы для самостоятельной подготовки</h2>
+            <ul className="space-y-2">
+              <li><Link href="/blog/kak-podgotovitsya-k-oge-po-informatike" className="text-[var(--color-brand)] underline underline-offset-4">План подготовки к ОГЭ по информатике на шесть месяцев</Link></li>
+              <li><Link href="/blog/grafy-i-derevya-zadaniya-s-grafami-na-oge-po-informatike-2026" className="text-[var(--color-brand)] underline underline-offset-4">Графы и деревья: разбор на двух задачах</Link></li>
+            </ul>
+          </div>
+        </section>
+
         {/* FAQ */}
         <section className="py-16 md:py-20">
           <div className="container max-w-2xl">
