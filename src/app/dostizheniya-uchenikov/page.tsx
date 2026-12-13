@@ -173,7 +173,6 @@ export default async function AchievementsPage() {
                 <article
                   key={s.name}
                   className="bg-[var(--color-surface)] rounded-2xl border border-[var(--color-border)] shadow-[var(--shadow-card)] overflow-hidden"
-                  itemScope itemType="https://schema.org/Review"
                 >
                   <div className="p-6 md:p-8">
                     <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
@@ -185,7 +184,7 @@ export default async function AchievementsPage() {
                           {s.name.split(" ").map((n) => n[0]).join("")}
                         </div>
                         <div>
-                          <div className="font-extrabold text-[var(--color-text-primary)]" itemProp="author">{s.name}</div>
+                          <div className="font-extrabold text-[var(--color-text-primary)]">{s.name}</div>
                           <div className="text-xs text-[var(--color-text-muted)]">{s.age} · {s.track} · {s.period}</div>
                         </div>
                       </div>
@@ -201,7 +200,7 @@ export default async function AchievementsPage() {
                       <p className="text-sm font-semibold" style={{ color: s.trackColor }}>{s.achievement}</p>
                     </div>
 
-                    <blockquote className="text-[var(--color-text-secondary)] leading-relaxed mb-4 italic" itemProp="reviewBody">
+                    <blockquote className="text-[var(--color-text-secondary)] leading-relaxed mb-4 italic">
                       «{s.quote}»
                     </blockquote>
 
