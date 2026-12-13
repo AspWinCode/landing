@@ -9,7 +9,8 @@ import { getCmsPage } from "@/lib/portal";
 import { buildPageMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const cms = await getCmsPage("kontakty") as unknown as Record<string, unknown>;
+  // Contact details are local. A slow CMS must not block their page build.
+  const cms = await getCmsPage("kontakty", { timeoutMs: 4000 }) as unknown as Record<string, unknown>;
   return buildPageMetadata(cms, {
     title: "Контакты — TirSkix Academy",
     description:

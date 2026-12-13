@@ -39,13 +39,20 @@ export interface PortalSettings {
   vk_pixel_id: string | null;
 }
 
-async function portalFetch<T>(path: string, revalidate = 3600): Promise<T | null> {
+async function portalFetch<T>(
+  path: string,
+  revalidate = 3600,
+  timeoutMs?: number,
+): Promise<T | null> {
   try {
+    const signal = timeoutMs === undefined ? undefined : AbortSignal.timeout(timeoutMs);
     const res = await fetch(`${PORTAL_API}${path}`, {
       next: { revalidate },
+      ...(signal ? { signal } : {}),
     });
     if (!res.ok) return null;
-    return res.json() as Promise<T>;
+    // The optional deadline also applies to reading the body, not just headers.
+    return signal ? (await res.json() as T) : (res.json() as Promise<T>);
   } catch {
     return null;
   }
@@ -72,8 +79,11 @@ export async function getPortalSettings(): Promise<PortalSettings> {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export async function getCmsPage(slug: string): Promise<Record<string, any>> {
+export async function getCmsPage(
+  slug: string,
+  { timeoutMs }: { timeoutMs?: number } = {},
+): Promise<Record<string, any>> {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const data = await portalFetch<Record<string, any>>(`/api/v1/public/cms/${slug}`);
+  const data = await portalFetch<Record<string, any>>(`/api/v1/public/cms/${slug}`, 3600, timeoutMs);
   return data ?? {};
 }
