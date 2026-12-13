@@ -51,7 +51,10 @@ const inputClass = (hasError: boolean) =>
       : "border-[var(--color-border)] hover:border-[var(--color-border-strong)]"
   );
 
-export function TrialForm({ initialTrack = "" }: { initialTrack?: "" | "roblox" } = {}) {
+export function TrialForm({
+  initialTrack = "",
+  trialLesson,
+}: { initialTrack?: "" | "roblox"; trialLesson?: "moon" } = {}) {
   const [fields, setFields] = useState({
     name: "", contact: "", track: initialTrack as string, message: "",
   });
@@ -96,7 +99,11 @@ export function TrialForm({ initialTrack = "" }: { initialTrack?: "" | "roblox" 
           // Retain the existing CRM category. Include the specific request in the lead.
           track: fields.track === "roblox" ? "game-studio" : fields.track,
           message: fields.track === "roblox"
-            ? ["Направление: Roblox Studio", fields.message.trim()].filter(Boolean).join("\n")
+            ? [
+              "Направление: Roblox Studio",
+              trialLesson === "moon" ? "Пробный урок: «Портал на Луну»" : "",
+              fields.message.trim(),
+            ].filter(Boolean).join("\n")
             : fields.message,
           _hp: hpRef.current?.value ?? "",
           ...getStoredUtm(),

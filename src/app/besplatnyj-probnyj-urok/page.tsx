@@ -55,9 +55,11 @@ const FAQ = [
 export default async function TrialPage({
   searchParams,
 }: {
-  searchParams: Promise<{ track?: string | string[] }>;
+  searchParams: Promise<{ track?: string | string[]; lesson?: string | string[] }>;
 }) {
-  const isRobloxTrial = (await searchParams).track === "roblox";
+  const params = await searchParams;
+  const isRobloxTrial = params.track === "roblox";
+  const isMoonTrial = isRobloxTrial && params.lesson === "moon";
   const cms = await getCmsPage('besplatnyj-probnyj-urok');
   const benefits = Array.isArray(cms.benefits) && cms.benefits.length > 0 ? cms.benefits as typeof BENEFITS : BENEFITS;
   const stats = Array.isArray(cms.stats) && cms.stats.length > 0 ? cms.stats as typeof STATS : STATS;
@@ -103,18 +105,33 @@ export default async function TrialPage({
               <div>
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-sm font-medium text-[var(--color-brand)] mb-6">
                   <span className="w-2 h-2 rounded-full bg-[var(--color-track-studio)] animate-pulse" />
-                  Набор открыт · Места есть
+                  {isMoonTrial ? "Бесплатно · 45 минут онлайн" : "Набор открыт · Места есть"}
                 </div>
 
                 <h1 className="text-4xl md:text-5xl font-extrabold text-[var(--color-text-primary)] leading-tight mb-5">
-                  Первый урок —<br />
-                  <span className="text-[var(--color-brand)]">бесплатно</span>
+                  {isMoonTrial ? (
+                    <>Миссия: <span className="text-[var(--color-brand)]">портал на Луну</span></>
+                  ) : (
+                    <>Первый урок —<br /><span className="text-[var(--color-brand)]">бесплатно</span></>
+                  )}
                 </h1>
 
                 <p className="text-lg text-[var(--color-text-secondary)] leading-relaxed mb-8">
-                  Оставьте заявку — мы свяжемся, узнаем о ребёнке и подберём подходящий трек.
-                  Первое занятие проведём бесплатно, чтобы вы убедились сами.
+                  {isMoonTrial
+                    ? "На пробном уроке ребёнок допишет код в Luau, соберёт три энергокристалла и проверит в игре, перенесёт ли портал его на Луну."
+                    : "Оставьте заявку — мы свяжемся, узнаем о ребёнке и подберём подходящий трек. Первое занятие проведём бесплатно, чтобы вы убедились сами."}
                 </p>
+
+                {isMoonTrial && (
+                  <div className="mb-8 space-y-4">
+                    <p className="text-sm text-[var(--color-text-secondary)]">
+                      Для ребят с 5 класса, которые уже знакомы с Roblox Studio. Для занятия нужен компьютер с установленной Roblox Studio.
+                    </p>
+                    <a href="#trial-form" className="inline-flex rounded-xl bg-[var(--color-brand)] px-5 py-3 font-semibold text-white lg:hidden">
+                      Записаться на бесплатный урок
+                    </a>
+                  </div>
+                )}
 
                 <ul className="space-y-4 mb-10">
                   {benefits.map(({ icon: Icon, text }) => (
@@ -139,12 +156,16 @@ export default async function TrialPage({
               {/* Right: form card */}
               <div id="trial-form" className="scroll-mt-24 bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] shadow-[var(--shadow-card-hover)] p-8 lg:sticky lg:top-24">
                 <h2 className="text-xl font-extrabold text-[var(--color-text-primary)] mb-1">
-                  {isRobloxTrial ? "Запись на бесплатный урок Roblox" : "Записаться на пробный урок"}
+                  {isMoonTrial ? "Запись на «Портал на Луну»" : isRobloxTrial ? "Запись на бесплатный урок Roblox" : "Записаться на пробный урок"}
                 </h2>
                 <p className="text-sm text-[var(--color-text-muted)] mb-6">
                   Заполните форму — ответим в течение часа
                 </p>
-                <TrialForm key={isRobloxTrial ? "roblox" : "general"} initialTrack={isRobloxTrial ? "roblox" : ""} />
+                <TrialForm
+                  key={isMoonTrial ? "moon" : isRobloxTrial ? "roblox" : "general"}
+                  initialTrack={isRobloxTrial ? "roblox" : ""}
+                  trialLesson={isMoonTrial ? "moon" : undefined}
+                />
               </div>
             </div>
           </div>
