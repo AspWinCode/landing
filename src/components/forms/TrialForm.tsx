@@ -15,7 +15,7 @@ type VkPixelEvent =
   | { id: string; type: "reachGoal"; goal: string };
 
 function queueMoonVkEvent(event: VkPixelEvent) {
-  const browser = window as Window & { _tmr?: { push: (event: VkPixelEvent) => unknown } };
+  const browser = window as Window & { _tmr?: VkPixelEvent[] };
   (browser._tmr ??= []).push(event);
 }
 
