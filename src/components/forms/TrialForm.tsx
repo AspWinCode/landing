@@ -1,11 +1,23 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { ArrowRight, CheckCircle, Warning } from "@phosphor-icons/react";
 import { buttonClass } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 import { trackEvent } from "@/lib/analytics";
 import { getStoredUtm } from "@/lib/utm";
+
+const MOON_VK_PIXEL_ID = "3829068";
+const MOON_VK_GOAL = "robloxMoonLead";
+
+type VkPixelEvent =
+  | { id: string; type: "pageView"; start: number }
+  | { id: string; type: "reachGoal"; goal: string };
+
+function queueMoonVkEvent(event: VkPixelEvent) {
+  const browser = window as Window & { _tmr?: { push: (event: VkPixelEvent) => unknown } };
+  (browser._tmr ??= []).push(event);
+}
 
 const TRACKS = [
   { value: "", label: "Не знаю — помогите выбрать" },
@@ -64,6 +76,24 @@ export function TrialForm({
   const [serverError, setServerError] = useState("");
   const hpRef = useRef<HTMLInputElement>(null);
   const startedRef = useRef(false);
+  const moonPixelStarted = useRef(false);
+
+  useEffect(() => {
+    if (trialLesson !== "moon" || moonPixelStarted.current) return;
+    moonPixelStarted.current = true;
+    try {
+      queueMoonVkEvent({ id: MOON_VK_PIXEL_ID, type: "pageView", start: Date.now() });
+      if (!document.getElementById("tmr-code")) {
+        const script = document.createElement("script");
+        script.id = "tmr-code";
+        script.async = true;
+        script.src = "https://top-fwz1.mail.ru/js/code.js";
+        document.head.appendChild(script);
+      }
+    } catch {
+      // Analytics must not interfere with the form.
+    }
+  }, [trialLesson]);
 
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     if (!startedRef.current) {
@@ -89,6 +119,7 @@ export function TrialForm({
 
     setStatus("loading");
     setServerError("");
+    const honeypot = hpRef.current?.value ?? "";
 
     try {
       const res = await fetch("/api/leads", {
@@ -105,7 +136,7 @@ export function TrialForm({
               fields.message.trim(),
             ].filter(Boolean).join("\n")
             : fields.message,
-          _hp: hpRef.current?.value ?? "",
+          _hp: honeypot,
           ...getStoredUtm(),
         }),
       });
@@ -117,6 +148,13 @@ export function TrialForm({
         return;
       }
       setStatus("success");
+      if (trialLesson === "moon" && fields.track === "roblox" && data.ok === true && !honeypot) {
+        try {
+          queueMoonVkEvent({ id: MOON_VK_PIXEL_ID, type: "reachGoal", goal: MOON_VK_GOAL });
+        } catch {
+          // A tracking failure is not a lead submission failure.
+        }
+      }
       trackEvent("lead_submit", { form: "trial", track: fields.track || "unspecified" });
     } catch {
       setServerError("Не удалось отправить заявку. Попробуйте позже или напишите нам напрямую.");
