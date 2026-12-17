@@ -25,6 +25,8 @@ export function TrialClickInterceptor() {
         return;
       }
       if (url.origin !== window.location.origin || url.pathname !== TRIAL_PATH) return;
+      // The generic modal does not receive a direction; keep this OGE link on the form page.
+      if (url.searchParams.get("track") === "oge" && url.hash === "#trial-form") return;
 
       e.preventDefault();
       open();
