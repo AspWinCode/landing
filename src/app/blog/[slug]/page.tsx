@@ -7,8 +7,14 @@ import { Footer } from "@/components/layout/Footer";
 import { buttonClass } from "@/components/ui/Button";
 import { ArrowRight, ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import { getPortalPosts, getPortalPost } from "@/lib/portal";
+import { OGE_TRIAL_HREF } from "@/lib/trial-links";
 
 export const revalidate = 3600;
+
+const OGE_TRIAL_POSTS = new Set([
+  "grafy-i-derevya-zadaniya-s-grafami-na-oge-po-informatike-2026",
+  "kak-podgotovitsya-k-oge-po-informatike",
+]);
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -43,6 +49,7 @@ export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = await getPortalPost(slug);
   if (!post) notFound();
+  const isOgeTrialPost = OGE_TRIAL_POSTS.has(slug);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -141,19 +148,25 @@ export default async function BlogPostPage({ params }: Props) {
               <div className="container max-w-2xl text-center">
                 <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-brand)] mb-3">TirSkix Academy</p>
                 <h2 className="text-2xl md:text-3xl font-extrabold text-[var(--color-text-primary)] mb-3">
-                  {isExam ? "Готовишься к ОГЭ или ЕГЭ?" : "Хочешь научиться программировать?"}
+                  {isOgeTrialPost ? "Готовишься к ОГЭ по информатике?" : isExam ? "Готовишься к ОГЭ или ЕГЭ?" : "Хочешь научиться программировать?"}
                 </h2>
                 <p className="text-[var(--color-text-secondary)] mb-6 max-w-md mx-auto">
-                  {isExam
+                  {isOgeTrialPost
+                    ? "На бесплатном пробном уроке определим уровень и наметим план подготовки."
+                    : isExam
                     ? "Ступень «Программист» — подготовка к экзаменам по информатике с реальными задачами и разбором ошибок."
                     : "Три этапа с 3 класса: Новичок, Программист и Эксперт. Первый урок бесплатно."}
                 </p>
                 <div className="flex flex-wrap gap-3 justify-center">
-                  <Link href={isExam ? "/programmist" : "/besplatnyj-probnyj-urok"} className={buttonClass("primary", "md", "group inline-flex")}>
-                    {isExam ? "Узнать про Программиста" : "Записаться на пробный урок"}
+                  <Link href={isOgeTrialPost ? OGE_TRIAL_HREF : isExam ? "/programmist" : "/besplatnyj-probnyj-urok"} className={buttonClass("primary", "md", "group inline-flex")}>
+                    {isOgeTrialPost ? "Записаться на бесплатный пробный по ОГЭ" : isExam ? "Узнать про Программиста" : "Записаться на пробный урок"}
                     <ArrowRight size={16} weight="bold" className="transition-transform group-hover:translate-x-1" />
                   </Link>
-                  {isExam && (
+                  {isOgeTrialPost ? (
+                    <Link href="/podgotovka-k-oge-po-informatike" className={buttonClass("secondary", "md", "inline-flex")}>
+                      Посмотреть программу ОГЭ
+                    </Link>
+                  ) : isExam && (
                     <Link href="/besplatnyj-probnyj-urok" className={buttonClass("secondary", "md", "inline-flex")}>
                       Пробный урок бесплатно
                     </Link>
@@ -171,8 +184,8 @@ export default async function BlogPostPage({ params }: Props) {
               <ArrowLeft size={16} weight="bold" />
               Все статьи
             </Link>
-            <Link href="/besplatnyj-probnyj-urok" className={buttonClass("primary", "sm", "group inline-flex")}>
-              Пробный урок бесплатно
+            <Link href={isOgeTrialPost ? OGE_TRIAL_HREF : "/besplatnyj-probnyj-urok"} className={buttonClass("primary", "sm", "group inline-flex")}>
+              {isOgeTrialPost ? "Пробный урок по ОГЭ" : "Пробный урок бесплатно"}
               <ArrowRight size={16} weight="bold" className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
