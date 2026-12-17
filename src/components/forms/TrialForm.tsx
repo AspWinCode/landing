@@ -66,7 +66,7 @@ const inputClass = (hasError: boolean) =>
 export function TrialForm({
   initialTrack = "",
   trialLesson,
-}: { initialTrack?: "" | "roblox"; trialLesson?: "moon" } = {}) {
+}: { initialTrack?: "" | "roblox" | "oge"; trialLesson?: "moon" } = {}) {
   const [fields, setFields] = useState({
     name: "", contact: "", track: initialTrack as string, message: "",
   });

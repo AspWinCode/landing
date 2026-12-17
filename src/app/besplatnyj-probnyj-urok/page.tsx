@@ -59,7 +59,8 @@ export default async function TrialPage({
   searchParams: Promise<{ track?: string | string[]; lesson?: string | string[] }>;
 }) {
   const params = await searchParams;
-  const isRobloxTrial = params.track === "roblox";
+  const initialTrack = params.track === "roblox" || params.track === "oge" ? params.track : "";
+  const isRobloxTrial = initialTrack === "roblox";
   const isMoonTrial = isRobloxTrial && params.lesson === "moon";
   const cms = await getCmsPage('besplatnyj-probnyj-urok');
   const benefits = Array.isArray(cms.benefits) && cms.benefits.length > 0 ? cms.benefits as typeof BENEFITS : BENEFITS;
@@ -143,14 +144,14 @@ export default async function TrialPage({
               {/* Right: form card */}
               <div id="trial-form" className="scroll-mt-24 bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] shadow-[var(--shadow-card-hover)] p-8 lg:sticky lg:top-24">
                 <h2 className="text-xl font-extrabold text-[var(--color-text-primary)] mb-1">
-                  {isRobloxTrial ? "Запись на бесплатный урок Roblox" : "Записаться на пробный урок"}
+                  {isRobloxTrial ? "Запись на бесплатный урок Roblox" : initialTrack === "oge" ? "Запись на пробный урок по ОГЭ" : "Записаться на пробный урок"}
                 </h2>
                 <p className="text-sm text-[var(--color-text-muted)] mb-6">
                   Заполните форму — ответим в течение часа
                 </p>
                 <TrialForm
-                  key={isRobloxTrial ? "roblox" : "general"}
-                  initialTrack={isRobloxTrial ? "roblox" : ""}
+                  key={initialTrack || "general"}
+                  initialTrack={initialTrack}
                 />
               </div>
             </div>
