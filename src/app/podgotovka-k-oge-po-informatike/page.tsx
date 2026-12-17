@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { buttonClass } from "@/components/ui/Button";
 import { ArrowRight, CheckCircle } from "@phosphor-icons/react/dist/ssr";
 import { getCmsPage } from "@/lib/portal";
-import { OGE_TRIAL_HREF } from "@/lib/trial-links";
+import { OgeTrialLink } from "@/components/trial/OgeTrialLink";
 import { buildPageMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const revalidate = 3600;
@@ -124,10 +124,10 @@ export default async function OgePage() {
               Наша ученица Арина набрала 19 из 21 первичного балла после 6 месяцев подготовки с нуля.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link href={OGE_TRIAL_HREF} className={buttonClass("primary", "lg", "group inline-flex")}>
+              <OgeTrialLink className={buttonClass("primary", "lg", "group inline-flex")}>
                 Записаться на пробный урок
                 <ArrowRight size={20} weight="bold" className="transition-transform group-hover:translate-x-1" />
-              </Link>
+              </OgeTrialLink>
               <Link href="/individualnye-zanyatiya" className={buttonClass("outline", "lg")}>
                 Индивидуально
               </Link>
@@ -235,10 +235,10 @@ export default async function OgePage() {
             <p className="text-[var(--color-text-secondary)] mb-8">
               Запишитесь на пробный урок — определим уровень и составим план подготовки.
             </p>
-            <Link href={OGE_TRIAL_HREF} className={buttonClass("primary", "lg", "group inline-flex")}>
+            <OgeTrialLink className={buttonClass("primary", "lg", "group inline-flex")}>
               Пробный урок бесплатно
               <ArrowRight size={20} weight="bold" className="transition-transform group-hover:translate-x-1" />
-            </Link>
+            </OgeTrialLink>
           </div>
         </section>
       </main>

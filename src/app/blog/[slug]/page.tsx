@@ -7,7 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { buttonClass } from "@/components/ui/Button";
 import { ArrowRight, ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import { getPortalPosts, getPortalPost } from "@/lib/portal";
-import { OGE_TRIAL_HREF } from "@/lib/trial-links";
+import { OgeTrialLink } from "@/components/trial/OgeTrialLink";
 
 export const revalidate = 3600;
 
@@ -158,10 +158,17 @@ export default async function BlogPostPage({ params }: Props) {
                     : "Три этапа с 3 класса: Новичок, Программист и Эксперт. Первый урок бесплатно."}
                 </p>
                 <div className="flex flex-wrap gap-3 justify-center">
-                  <Link href={isOgeTrialPost ? OGE_TRIAL_HREF : isExam ? "/programmist" : "/besplatnyj-probnyj-urok"} className={buttonClass("primary", "md", "group inline-flex")}>
-                    {isOgeTrialPost ? "Записаться на бесплатный пробный по ОГЭ" : isExam ? "Узнать про Программиста" : "Записаться на пробный урок"}
-                    <ArrowRight size={16} weight="bold" className="transition-transform group-hover:translate-x-1" />
-                  </Link>
+                  {isOgeTrialPost ? (
+                    <OgeTrialLink className={buttonClass("primary", "md", "group inline-flex")}>
+                      Записаться на бесплатный пробный по ОГЭ
+                      <ArrowRight size={16} weight="bold" className="transition-transform group-hover:translate-x-1" />
+                    </OgeTrialLink>
+                  ) : (
+                    <Link href={isExam ? "/programmist" : "/besplatnyj-probnyj-urok"} className={buttonClass("primary", "md", "group inline-flex")}>
+                      {isExam ? "Узнать про Программиста" : "Записаться на пробный урок"}
+                      <ArrowRight size={16} weight="bold" className="transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  )}
                   {isOgeTrialPost ? (
                     <Link href="/podgotovka-k-oge-po-informatike" className={buttonClass("secondary", "md", "inline-flex")}>
                       Посмотреть программу ОГЭ
@@ -184,10 +191,17 @@ export default async function BlogPostPage({ params }: Props) {
               <ArrowLeft size={16} weight="bold" />
               Все статьи
             </Link>
-            <Link href={isOgeTrialPost ? OGE_TRIAL_HREF : "/besplatnyj-probnyj-urok"} className={buttonClass("primary", "sm", "group inline-flex")}>
-              {isOgeTrialPost ? "Пробный урок по ОГЭ" : "Пробный урок бесплатно"}
-              <ArrowRight size={16} weight="bold" className="transition-transform group-hover:translate-x-1" />
-            </Link>
+            {isOgeTrialPost ? (
+              <OgeTrialLink className={buttonClass("primary", "sm", "group inline-flex")}>
+                Пробный урок по ОГЭ
+                <ArrowRight size={16} weight="bold" className="transition-transform group-hover:translate-x-1" />
+              </OgeTrialLink>
+            ) : (
+              <Link href="/besplatnyj-probnyj-urok" className={buttonClass("primary", "sm", "group inline-flex")}>
+                Пробный урок бесплатно
+                <ArrowRight size={16} weight="bold" className="transition-transform group-hover:translate-x-1" />
+              </Link>
+            )}
           </div>
         </section>
       </main>
