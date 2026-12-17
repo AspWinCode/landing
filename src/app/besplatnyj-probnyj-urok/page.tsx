@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { TrialForm } from "@/components/forms/TrialForm";
+import { MOON_FAQ, MoonTrial } from "./MoonTrial";
 import { CheckCircle, Clock, ChatTeardropText, Medal } from "@phosphor-icons/react/dist/ssr";
 import { getCmsPage } from "@/lib/portal";
 import { buildPageMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
@@ -63,7 +64,9 @@ export default async function TrialPage({
   const cms = await getCmsPage('besplatnyj-probnyj-urok');
   const benefits = Array.isArray(cms.benefits) && cms.benefits.length > 0 ? cms.benefits as typeof BENEFITS : BENEFITS;
   const stats = Array.isArray(cms.stats) && cms.stats.length > 0 ? cms.stats as typeof STATS : STATS;
-  const faq = Array.isArray(cms.faq) && cms.faq.length > 0 ? cms.faq as typeof FAQ : FAQ;
+  const faq = isMoonTrial
+    ? MOON_FAQ
+    : Array.isArray(cms.faq) && cms.faq.length > 0 ? cms.faq as typeof FAQ : FAQ;
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -85,6 +88,7 @@ export default async function TrialPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Header />
+      {isMoonTrial ? <MoonTrial /> : (
       <main>
         {/* ── Hero + Form ── */}
         <section className="py-16 md:py-24 relative overflow-hidden">
@@ -105,33 +109,16 @@ export default async function TrialPage({
               <div>
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-sm font-medium text-[var(--color-brand)] mb-6">
                   <span className="w-2 h-2 rounded-full bg-[var(--color-track-studio)] animate-pulse" />
-                  {isMoonTrial ? "Бесплатно · 45 минут онлайн" : "Набор открыт · Места есть"}
+                  Набор открыт · Места есть
                 </div>
 
                 <h1 className="text-4xl md:text-5xl font-extrabold text-[var(--color-text-primary)] leading-tight mb-5">
-                  {isMoonTrial ? (
-                    <>Миссия: <span className="text-[var(--color-brand)]">портал на Луну</span></>
-                  ) : (
-                    <>Первый урок —<br /><span className="text-[var(--color-brand)]">бесплатно</span></>
-                  )}
+                  Первый урок —<br /><span className="text-[var(--color-brand)]">бесплатно</span>
                 </h1>
 
                 <p className="text-lg text-[var(--color-text-secondary)] leading-relaxed mb-8">
-                  {isMoonTrial
-                    ? "На пробном уроке ребёнок допишет код в Luau, соберёт три энергокристалла и проверит в игре, перенесёт ли портал его на Луну."
-                    : "Оставьте заявку — мы свяжемся, узнаем о ребёнке и подберём подходящий трек. Первое занятие проведём бесплатно, чтобы вы убедились сами."}
+                  Оставьте заявку — мы свяжемся, узнаем о ребёнке и подберём подходящий трек. Первое занятие проведём бесплатно, чтобы вы убедились сами.
                 </p>
-
-                {isMoonTrial && (
-                  <div className="mb-8 space-y-4">
-                    <p className="text-sm text-[var(--color-text-secondary)]">
-                      Для ребят с 5 класса, которые уже знакомы с Roblox Studio. Для занятия нужен компьютер с установленной Roblox Studio.
-                    </p>
-                    <a href="#trial-form" className="inline-flex rounded-xl bg-[var(--color-brand)] px-5 py-3 font-semibold text-white lg:hidden">
-                      Записаться на бесплатный урок
-                    </a>
-                  </div>
-                )}
 
                 <ul className="space-y-4 mb-10">
                   {benefits.map(({ icon: Icon, text }) => (
@@ -156,15 +143,14 @@ export default async function TrialPage({
               {/* Right: form card */}
               <div id="trial-form" className="scroll-mt-24 bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] shadow-[var(--shadow-card-hover)] p-8 lg:sticky lg:top-24">
                 <h2 className="text-xl font-extrabold text-[var(--color-text-primary)] mb-1">
-                  {isMoonTrial ? "Запись на «Портал на Луну»" : isRobloxTrial ? "Запись на бесплатный урок Roblox" : "Записаться на пробный урок"}
+                  {isRobloxTrial ? "Запись на бесплатный урок Roblox" : "Записаться на пробный урок"}
                 </h2>
                 <p className="text-sm text-[var(--color-text-muted)] mb-6">
                   Заполните форму — ответим в течение часа
                 </p>
                 <TrialForm
-                  key={isMoonTrial ? "moon" : isRobloxTrial ? "roblox" : "general"}
+                  key={isRobloxTrial ? "roblox" : "general"}
                   initialTrack={isRobloxTrial ? "roblox" : ""}
-                  trialLesson={isMoonTrial ? "moon" : undefined}
                 />
               </div>
             </div>
@@ -236,6 +222,7 @@ export default async function TrialPage({
           </div>
         </section>
       </main>
+      )}
       <Footer />
     </>
   );
