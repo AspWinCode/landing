@@ -1,0 +1,98 @@
+name: Landing PR checks
+
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production image
+        run: |
+          docker build --target builder --tag landing-pr-builder .
+          docker build --tag landing-pr .
+      - name: Check TypeScript and changed landing page
+        run: |
+          docker run --rm --entrypoint sh landing-pr-builder -c 'node node_modules/typescript/bin/tsc --noEmit --incremental false && node node_modules/eslint/bin/eslint.js src/app/shkola-programmirovaniya-irkutsk/page.tsx'
+      - name: Start isolated local server
+        run: |
+          docker run -d --name landing-pr --publish 127.0.0.1:4179:3000 -e PORTAL_API_URL=http://127.0.0.1:9 landing-pr
+          for i in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:4179/shkola-programmirovaniya-irkutsk >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          docker logs landing-pr
+          exit 1
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Verify responsive landing, links, metadata and trial modal
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright, expect
+          import xml.etree.ElementTree as ET
+
+          base = "http://127.0.0.1:4179"
+          path = "/shkola-programmirovaniya-irkutsk"
+          canonical = "https://tirskix-academy.com" + path
+
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              context = browser.new_context()
+              context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base + "/") else route.abort())
+              page = context.new_page()
+              for width in [320, 768, 1366]:
+                  page.set_viewport_size({"width": width, "height": 900})
+                  response = page.goto(base + path, wait_until="domcontentloaded")
+                  assert response.status == 200
+                  expect(page.locator("main h1")).to_have_count(1)
+                  expect(page.locator("main h1")).to_contain_text("Курсы программирования")
+                  expect(page.locator("link[rel=canonical]")).to_have_count(1)
+                  expect(page.locator("link[rel=canonical]")).to_have_attribute("href", canonical)
+                  expect(page.locator('meta[name=description]')).to_have_attribute("content", "Онлайн-курсы программирования для детей в Иркутске с 3 класса: Snap!, Roblox, Python, подготовка к ОГЭ и ЕГЭ. Живой ментор, бесплатный пробный урок.")
+                  expect(page.locator("#courses article")).to_have_count(6)
+                  page.evaluate("document.fonts.ready")
+                  assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"horizontal overflow at {width}px"
+                  assert page.locator("#courses article").evaluate_all("""cards => {
+                    const rs = cards.map(c => c.getBoundingClientRect());
+                    return rs.every((r,i) => rs.slice(i+1).every(s => Math.min(r.right,s.right) <= Math.max(r.left,s.left) + 1 || Math.min(r.bottom,s.bottom) <= Math.max(r.top,s.top) + 1));
+                  }"""), f"card overlap at {width}px"
+                  page.locator('main a[href="#courses"]').click()
+                  expect(page).to_have_url(base + path + "#courses")
+                  print(f"{width}px: responsive layout and course section OK")
+
+              hrefs = set(page.locator("#courses a").evaluate_all("links => links.map(a => a.getAttribute('href'))"))
+              for href in hrefs:
+                  assert context.request.get(base + href).status == 200, href
+              assert context.request.get(base + "/dostizheniya-uchenikov").status == 200
+              assert context.request.get(base + "/besplatnyj-probnyj-urok").status == 200
+              sitemap = ET.fromstring(context.request.get(base + "/sitemap.xml").text())
+              locs = [e.text for e in sitemap.findall("{*}url/{*}loc")]
+              assert locs.count(canonical) == 1
+
+              # The site intercepts the signup hyperlink and opens its standard dialog.
+              page.goto(base + path, wait_until="networkidle")
+              page.locator('main a[href="/besplatnyj-probnyj-urok#trial-form"]').first.click()
+              modal = page.get_by_role("dialog")
+              expect(modal).to_be_visible(timeout=15000)
+              expect(modal.locator("form")).to_have_count(1)
+              page.keyboard.press("Escape")
+              expect(modal).to_have_count(0)
+              print("Canonical, sitemap, linked pages and trial modal OK; no lead submitted")
+              browser.close()
+          PY
+      - name: Print local server diagnostics on failure
+        if: failure()
+        run: docker logs landing-pr || true
+      - name: Remove isolated server
+        if: always()
+        run: docker rm -f landing-pr || true

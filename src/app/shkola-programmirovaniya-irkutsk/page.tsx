@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { buttonClass } from "@/components/ui/Button";
 import { ArrowRight, MapPin, Clock, Users, Trophy } from "@phosphor-icons/react/dist/ssr";
 import { getCmsPage } from "@/lib/portal";
@@ -17,12 +18,12 @@ const EMAIL = "director@academy-wincode.com";
 export async function generateMetadata(): Promise<Metadata> {
   const cms = await getCmsPage("shkola-programmirovaniya-irkutsk") as unknown as Record<string, unknown>;
   return buildPageMetadata(cms, {
-    title: "Школа программирования для детей в Иркутске | TirSkix Academy",
+    title: "Курсы программирования для детей в Иркутске | TirSkix Academy",
     description:
-      "Курсы программирования для детей в Иркутске от 8 до 17 лет. Онлайн-занятия с ментором, офис на ул. Степана Разина, 6, очные встречи и мероприятия.",
+      "Онлайн-курсы программирования для детей в Иркутске с 3 класса: Snap!, Roblox, Python, подготовка к ОГЭ и ЕГЭ. Живой ментор, бесплатный пробный урок.",
     keywords: [
       "школа программирования для детей в Иркутске",
-      "курсы программирования Иркутск",
+      "курсы программирования для детей Иркутск",
       "программирование для детей Иркутск",
       "Python для школьников Иркутск",
       "онлайн-школа программирования Иркутск",
@@ -31,11 +32,56 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
+const COURSES = [
+  {
+    age: "3–4 класс",
+    title: "Snap!",
+    description: "Первые алгоритмы без сложного синтаксиса: блоки, события, циклы и условия. Ребёнок создаёт интерактивную историю или игру.",
+    link: "/game-studio",
+    label: "Программа «Новичок»",
+  },
+  {
+    age: "С 5 класса",
+    title: "Python Turtle",
+    description: "Первые программы на Python: управляем черепашкой, строим узоры, изучаем координаты и геометрию, учимся искать и исправлять ошибки.",
+    link: "/game-studio",
+    label: "Программа Turtle",
+  },
+  {
+    age: "С 5 класса",
+    title: "Roblox Studio и GDevelop",
+    description: "Создаём игровую механику и проверяем, как она работает. В Roblox есть путь с нуля и направление для освоивших Studio, с программированием на Luau.",
+    link: "/game-studio",
+    label: "Направления разработки игр",
+  },
+  {
+    age: "С 6 класса",
+    title: "Python — «Программист»",
+    description: "От ввода данных и условий до функций, коллекций и собственных программ. Далее можно изучать анализ данных.",
+    link: "/programmist",
+    label: "Программа «Программист»",
+  },
+  {
+    age: "7–8 класс и старше",
+    title: "«Эксперт»",
+    description: "Алгоритмы, ООП, Git и инженерная работа над проектом. Для тех, кто уже знаком с Python и готов к более сложным задачам.",
+    link: "/ekspert",
+    label: "Программа «Эксперт»",
+  },
+  {
+    age: "8–11 класс",
+    title: "ОГЭ и ЕГЭ по информатике",
+    description: "План подготовки по уровню знаний: разбор типов заданий, программирование и тренировочные варианты экзамена.",
+    link: "/podgotovka-k-oge-po-informatike",
+    label: "Курс ОГЭ",
+    extra: { link: "/podgotovka-k-ege-po-informatike", label: "Курс ЕГЭ" },
+  },
+];
 const REASONS = [
   {
     icon: MapPin,
     title: "Офис в центре Иркутска",
-    desc: "Встречаемся очно на ул. Степана Разина, 6 — для отдельных занятий, консультаций и мероприятий школы.",
+    desc: "Встречаемся очно на ул. Степана Разина, 6 — для консультаций, встреч и мероприятий школы.",
   },
   {
     icon: Users,
@@ -56,8 +102,16 @@ const REASONS = [
 
 const FAQ = [
   {
+    q: "С какого класса можно начать, если ребёнок ещё не программировал?",
+    a: "С 3 класса — визуальные блоки Snap!. С 5 класса можно выбрать Turtle, Roblox Studio или GDevelop, а с 6 класса — изучать Python. На пробном уроке подбираем направление по знаниям и интересам ребёнка.",
+  },
+  {
+    q: "Как узнать стоимость занятий?",
+    a: "Стоимость зависит от программы и формата. Актуальные условия указаны на страницах курсов. Бесплатный пробный урок поможет подобрать подходящий вариант до оплаты.",
+  },
+  {
     q: "Занятия в Иркутске очные или онлайн?",
-    a: "Основной формат обучения — онлайн: ребёнок занимается из дома с ментором по видеосвязи. Очно в офисе на ул. Степана Разина, 6 мы иногда проводим отдельные занятия, консультации для родителей и мероприятия школы — это исключение, а не основной формат.",
+    a: "Основной формат обучения — онлайн: ребёнок занимается из дома с ментором по видеосвязи. Очно в офисе на ул. Степана Разина, 6 мы проводим консультации для родителей, встречи и отдельные мероприятия школы — это исключение, а не основной формат.",
   },
   {
     q: "Где находится офис TirSkix Academy в Иркутске?",
@@ -79,7 +133,7 @@ const jsonLd = {
   "@id": "https://tirskix-academy.com/shkola-programmirovaniya-irkutsk#organization",
   name: "TirSkix Academy — Иркутск",
   url: "https://tirskix-academy.com/shkola-programmirovaniya-irkutsk",
-  description: "Школа программирования для детей 8–17 лет с офисом в Иркутске. Онлайн-обучение, очные встречи и мероприятия для иркутских учеников.",
+  description: "Школа программирования для детей с 3 класса с офисом в Иркутске. Онлайн-обучение, очные встречи и мероприятия для иркутских учеников.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "ул. Степана Разина, 6, оф. 505",
@@ -125,32 +179,107 @@ export default function IrkutskPage() {
             <nav className="flex items-center gap-2 text-sm text-[var(--color-text-muted)] mb-8" aria-label="Хлебные крошки">
               <Link href="/" className="hover:text-[var(--color-brand)] transition-colors">Главная</Link>
               <span>/</span>
-              <span className="text-[var(--color-brand)] font-medium">Иркутск</span>
+              <span aria-current="page" className="text-[var(--color-brand)] font-medium">Иркутск</span>
             </nav>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs font-medium mb-6" style={{ color: "var(--color-brand)" }}>
-              <MapPin size={14} weight="fill" />
+            <div className="inline-flex max-w-full items-center gap-2 px-3 py-1.5 rounded-2xl bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs font-medium mb-6" style={{ color: "var(--color-brand)" }}>
+              <MapPin size={14} weight="fill" className="shrink-0" aria-hidden="true" />
               {ADDRESS}
             </div>
             <h1 className="text-4xl md:text-5xl font-extrabold text-[var(--color-text-primary)] leading-tight mb-5">
-              Школа программирования<br />
+              Курсы программирования
               для детей в <span className="text-[var(--color-brand)]">Иркутске</span>
             </h1>
             <p className="text-lg text-[var(--color-text-secondary)] leading-relaxed mb-8">
-              TirSkix Academy обучает детей 8–17 лет программированию онлайн и имеет офис
-              в Иркутске — для очных встреч, консультаций и мероприятий школы.
+              TirSkix Academy — школа программирования для детей с 3 класса. Регулярные занятия проходят онлайн с ментором. Учим не только создавать игры, но и мыслить алгоритмически, разбирать задачи, писать и проверять код. В Иркутске есть офис для очных встреч, консультаций и мероприятий.
             </p>
-            <div className="flex flex-wrap gap-4">
-              <Link href="/besplatnyj-probnyj-urok" className={buttonClass("primary", "lg", "group inline-flex")}>
-                Записаться на пробный урок
-                <ArrowRight size={20} weight="bold" className="transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link href="/programmirovanie-dlya-detej" className={buttonClass("outline", "lg")}>
-                Все курсы
+            <div className="flex flex-col sm:flex-row gap-3">
+              <TrackedLink href="/besplatnyj-probnyj-urok#trial-form" eventName="cta_click" eventParams={{ location: "irkutsk_trial" }} className={buttonClass("primary", "lg", "group inline-flex max-w-full text-center px-4")}>
+                Бесплатный пробный урок
+                <ArrowRight size={20} weight="bold" className="shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </TrackedLink>
+              <Link href="#courses" className={buttonClass("outline", "lg", "max-w-full text-center px-4")}>
+                Выбрать курс
               </Link>
             </div>
           </div>
         </section>
 
+        {/* Выбор программы */}
+        <section id="courses" aria-labelledby="courses-title" className="scroll-mt-24 py-14 md:py-20 border-t border-[var(--color-border)]">
+          <div className="container">
+            <h2 id="courses-title" className="text-3xl font-extrabold text-[var(--color-text-primary)] mb-3">
+              Какой курс подойдёт вашему ребёнку?
+            </h2>
+            <p className="max-w-3xl text-[var(--color-text-secondary)] leading-relaxed mb-8">
+              Начинаем с возраста и уровня подготовки, а не с модного языка. Все направления проходят онлайн с живым ментором. Расписание, продолжительность и стоимость уточняйте на страницах соответствующих программ.
+            </p>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {COURSES.map((course) => (
+                <article key={course.title} className="min-w-0 flex flex-col rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 md:p-6 shadow-[var(--shadow-card)]">
+                  <p className="self-start rounded-full bg-[var(--color-bg-subtle)] px-3 py-1 mb-3 text-xs font-semibold text-[var(--color-text-secondary)]">{course.age}</p>
+                  <h3 className="font-extrabold text-xl text-[var(--color-text-primary)] mb-2">{course.title}</h3>
+                  <p className="text-sm leading-relaxed text-[var(--color-text-secondary)] mb-5 flex-1">{course.description}</p>
+                  <div className="flex flex-wrap gap-x-4 gap-y-2">
+                    <Link href={course.link} className="inline-flex items-center gap-2 min-h-11 font-semibold text-sm text-[var(--color-brand)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                      {course.label}<ArrowRight size={16} aria-hidden="true" className="shrink-0" />
+                    </Link>
+                    {course.extra && (
+                      <Link href={course.extra.link} className="inline-flex items-center min-h-11 font-semibold text-sm text-[var(--color-brand)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                        {course.extra.label}
+                      </Link>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="mt-6 text-[var(--color-text-secondary)]">
+              Для старших школьников также есть <Link className="font-semibold text-[var(--color-brand)] underline underline-offset-4" href="/napravleniya-razrabotki">Frontend и Backend-разработка</Link>. Посмотрите <Link href="/programmirovanie-dlya-detej" className="font-semibold text-[var(--color-brand)] underline underline-offset-4">всю траекторию обучения</Link> от новичка до эксперта.
+            </p>
+          </div>
+        </section>
+
+        <section aria-labelledby="progress-title" className="py-14 md:py-20">
+          <div className="container max-w-5xl">
+            <h2 id="progress-title" className="text-3xl font-extrabold text-[var(--color-text-primary)] mb-4">От первых алгоритмов к самостоятельным проектам</h2>
+            <p className="text-[var(--color-text-secondary)] leading-relaxed mb-7">
+              Мы связываем программирование с математикой и инженерным мышлением. Например, в Turtle ребёнок применяет углы и координаты, в игровой разработке продумывает условия и правила, а в Python учится превращать идею в алгоритм и проверять результат. Цель — понимать, почему программа работает, а не просто повторять код.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="rounded-2xl p-5 border border-[var(--color-border)] bg-[var(--color-bg-subtle)]">
+                <h3 className="text-2xl font-extrabold text-[var(--color-text-primary)]">19 из 21</h3>
+                <p className="text-sm text-[var(--color-text-secondary)] mt-2">Результат ОГЭ по информатике ученицы, начавшей без опыта.</p>
+              </div>
+              <div className="rounded-2xl p-5 border border-[var(--color-border)] bg-[var(--color-bg-subtle)]">
+                <h3 className="text-2xl font-extrabold text-[var(--color-text-primary)]">98 баллов</h3>
+                <p className="text-sm text-[var(--color-text-secondary)] mt-2">Результат ЕГЭ по информатике ученика программы «Эксперт».</p>
+              </div>
+            </div>
+            <p className="text-sm text-[var(--color-text-secondary)] mt-4 mb-5">Примеры опубликованных результатов учеников, а не гарантия конкретного балла.</p>
+            <Link href="/dostizheniya-uchenikov" className={buttonClass("outline", "md", "max-w-full text-center")}>Истории и достижения учеников <ArrowRight size={16} aria-hidden="true" className="shrink-0" /></Link>
+          </div>
+        </section>
+
+        <section aria-labelledby="trial-title" className="py-14 md:py-20 bg-[var(--color-bg-subtle)]">
+          <div className="container max-w-5xl">
+            <h2 id="trial-title" className="text-3xl font-extrabold text-[var(--color-text-primary)] mb-3">Как начать обучение</h2>
+            <p className="text-[var(--color-text-secondary)] mb-6">Бесплатное пробное занятие длится 45 минут онлайн. Можно подключиться из Иркутска или другого города; нужен компьютер или ноутбук с интернетом.</p>
+            <ol className="grid sm:grid-cols-3 gap-4 mb-7">
+              {[
+                ["1. Заполните заявку", "Расскажите о классе ребёнка и его интересах."],
+                ["2. Попробуйте программировать", "Ребёнок выполнит пробное задание с ментором и познакомится с форматом."],
+                ["3. Выберите программу", "Обсудим уровень, подходящий курс и расписание с учётом времени Иркутска."],
+              ].map(([title, desc]) => (
+                <li key={title} className="rounded-2xl border border-[var(--color-border)] p-5 bg-[var(--color-surface)]">
+                  <h3 className="font-extrabold mb-2 text-[var(--color-text-primary)]">{title}</h3>
+                  <p className="text-sm text-[var(--color-text-secondary)]">{desc}</p>
+                </li>
+              ))}
+            </ol>
+            <TrackedLink href="/besplatnyj-probnyj-urok#trial-form" eventName="cta_click" eventParams={{ location: "irkutsk_trial_steps" }} className={buttonClass("primary", "lg", "max-w-full text-center px-4")}>
+              Записаться бесплатно <ArrowRight size={20} aria-hidden="true" className="shrink-0" />
+            </TrackedLink>
+          </div>
+        </section>
         {/* Почему TirSkix в Иркутске */}
         <section className="py-16 bg-[var(--color-bg-subtle)]">
           <div className="container">
@@ -175,12 +304,13 @@ export default function IrkutskPage() {
         <section className="py-16 md:py-24">
           <div className="container max-w-4xl">
             <h2 className="text-3xl font-extrabold text-[var(--color-text-primary)] mb-3 text-center">
-              Наш офис
+              Наш офис в Иркутске
             </h2>
             <p className="text-[var(--color-text-secondary)] text-center mb-2 max-w-lg mx-auto">
               {ADDRESS}
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-center mb-10">
+            <p className="text-sm text-[var(--color-text-secondary)] text-center mb-4">Регулярное обучение проходит онлайн. О визите в офис договоритесь заранее.</p>
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-center mb-10 break-all">
               <a href={`tel:${PHONE_HREF}`} className="text-[var(--color-brand)] font-medium hover:underline">
                 {PHONE_DISPLAY}
               </a>
@@ -227,10 +357,10 @@ export default function IrkutskPage() {
             <p className="text-[var(--color-text-secondary)] mb-8">
               Запишитесь на бесплатный пробный урок — обсудим формат, уровень ребёнка и подберём курс.
             </p>
-            <Link href="/besplatnyj-probnyj-urok" className={buttonClass("primary", "lg", "group inline-flex")}>
-              Записаться на пробный урок
-              <ArrowRight size={20} weight="bold" className="transition-transform group-hover:translate-x-1" />
-            </Link>
+            <TrackedLink href="/besplatnyj-probnyj-urok#trial-form" eventName="cta_click" eventParams={{ location: "irkutsk_trial_bottom" }} className={buttonClass("primary", "lg", "group inline-flex max-w-full text-center px-4")}>
+              Бесплатный пробный урок
+              <ArrowRight size={20} weight="bold" className="shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </TrackedLink>
           </div>
         </section>
       </main>
