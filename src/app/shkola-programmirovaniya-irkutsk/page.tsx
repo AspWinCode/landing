@@ -262,7 +262,7 @@ export default function IrkutskPage() {
         <section aria-labelledby="trial-title" className="py-14 md:py-20 bg-[var(--color-bg-subtle)]">
           <div className="container max-w-5xl">
             <h2 id="trial-title" className="text-3xl font-extrabold text-[var(--color-text-primary)] mb-3">Как начать обучение</h2>
-            <p className="text-[var(--color-text-secondary)] mb-6">Бесплатное пробное занятие длится 45 минут онлайн. Нужен компьютер или ноутбук с интернетом.</p>
+            <p className="text-[var(--color-text-secondary)] mb-6">Бесплатное пробное занятие длится 45 минут онлайн. Можно подключиться из Иркутска или другого города; нужен компьютер или ноутбук с интернетом.</p>
             <ol className="grid sm:grid-cols-3 gap-4 mb-7">
               {[
                 ["1. Заполните заявку", "Расскажите о классе ребёнка и его интересах."],
@@ -357,7 +357,7 @@ export default function IrkutskPage() {
             <p className="text-[var(--color-text-secondary)] mb-8">
               Запишитесь на бесплатный пробный урок — обсудим формат, уровень ребёнка и подберём курс.
             </p>
-            <TrackedLink href="/besplatnyj-probnyj-urok#trial-form" eventName="cta_click" eventParams={{ location: "irkutsk_trial" }} className={buttonClass("primary", "lg", "group inline-flex max-w-full text-center px-4")}>
+            <TrackedLink href="/besplatnyj-probnyj-urok#trial-form" eventName="cta_click" eventParams={{ location: "irkutsk_trial_bottom" }} className={buttonClass("primary", "lg", "group inline-flex max-w-full text-center px-4")}>
               Бесплатный пробный урок
               <ArrowRight size={20} weight="bold" className="shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </TrackedLink>
