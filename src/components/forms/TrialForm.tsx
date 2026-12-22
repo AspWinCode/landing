@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useId } from "react";
 import { ArrowRight, CheckCircle, Warning } from "@phosphor-icons/react";
 import { buttonClass } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
@@ -32,15 +32,16 @@ const TRACKS = [
 
 interface FieldProps {
   label: string;
+  fieldId: string;
   error?: string;
   required?: boolean;
   children: React.ReactNode;
 }
 
-function Field({ label, error, required, children }: FieldProps) {
+function Field({ label, fieldId, error, required, children }: FieldProps) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-sm font-medium text-[var(--color-text-primary)]">
+      <label htmlFor={fieldId} className="text-sm font-medium text-[var(--color-text-primary)]">
         {label}
         {required && <span className="text-[var(--color-brand)] ml-0.5">*</span>}
       </label>
@@ -66,7 +67,9 @@ const inputClass = (hasError: boolean) =>
 export function TrialForm({
   initialTrack = "",
   trialLesson,
-}: { initialTrack?: "" | "roblox" | "oge"; trialLesson?: "moon" } = {}) {
+  international = false,
+}: { initialTrack?: "" | "roblox" | "oge"; trialLesson?: "moon"; international?: boolean } = {}) {
+  const formId = useId();
   const [fields, setFields] = useState({
     name: "", contact: "", track: initialTrack as string, message: "",
   });
@@ -98,7 +101,7 @@ export function TrialForm({
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     if (!startedRef.current) {
       startedRef.current = true;
-      trackEvent("form_start", { form: "trial", track: fields.track || "unspecified" });
+      trackEvent("form_start", { form: "trial", track: fields.track || "unspecified", ...(international ? { location: "abroad" } : {}) });
     }
     setFields((f) => ({ ...f, [k]: e.target.value }));
     if (errors[k]) setErrors((err) => ({ ...err, [k]: "" }));
@@ -108,6 +111,7 @@ export function TrialForm({
     const e: Record<string, string> = {};
     if (!fields.name.trim() || fields.name.trim().length < 2) e.name = "Введите имя (минимум 2 символа)";
     if (!fields.contact.trim() || fields.contact.trim().length < 5) e.contact = "Введите телефон или e-mail";
+    if (international && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fields.contact.trim())) e.contact = "Укажите e-mail; иностранный телефон можно добавить в комментарий.";
     if (!consent) e.consent = "Необходимо согласие на обработку персональных данных";
     return e;
   };
@@ -129,9 +133,10 @@ export function TrialForm({
           ...fields,
           // Retain the existing CRM category. Include the specific request in the lead.
           track: fields.track === "roblox" ? "game-studio" : fields.track,
-          message: fields.track === "roblox"
+          message: international || fields.track === "roblox"
             ? [
-              "Направление: Roblox Studio",
+              international ? "Запрос: обучение на русском за рубежом" : "",
+              fields.track === "roblox" ? "Направление: Roblox Studio" : "",
               trialLesson === "moon" ? "Пробный урок: «Портал на Луну»" : "",
               fields.message.trim(),
             ].filter(Boolean).join("\n")
@@ -155,7 +160,7 @@ export function TrialForm({
           // A tracking failure is not a lead submission failure.
         }
       }
-      trackEvent("lead_submit", { form: "trial", track: fields.track || "unspecified" });
+      trackEvent("lead_submit", { form: "trial", track: fields.track || "unspecified", ...(international ? { location: "abroad" } : {}) });
     } catch {
       setServerError("Не удалось отправить заявку. Попробуйте позже или напишите нам напрямую.");
       setStatus("error");
@@ -171,7 +176,7 @@ export function TrialForm({
         </div>
         <h3 className="text-xl font-extrabold text-[var(--color-text-primary)]">Заявка отправлена!</h3>
         <p className="text-[var(--color-text-secondary)] max-w-xs">
-          Мы свяжемся с вами в течение часа. Проверьте телефон или e-mail.
+          {international ? "Мы свяжемся с вами по указанному контакту, чтобы согласовать время занятия." : "Мы свяжемся с вами в течение часа. Проверьте телефон или e-mail."}
         </p>
         <p className="text-xs text-[var(--color-text-muted)]">Без спама. Обещаем.</p>
       </div>
@@ -191,9 +196,10 @@ export function TrialForm({
         className="absolute opacity-0 h-0 w-0 pointer-events-none"
       />
 
-      <Field label="Ваше имя" required error={errors.name}>
+      <Field fieldId={`${formId}-name`} label={international ? "Имя родителя" : "Ваше имя"} required error={errors.name}>
         <input
           type="text"
+          id={`${formId}-name`}
           placeholder="Например: Елена"
           autoComplete="name"
           value={fields.name}
@@ -202,33 +208,36 @@ export function TrialForm({
         />
       </Field>
 
-      <Field label="Телефон или e-mail" required error={errors.contact}>
+      <Field fieldId={`${formId}-contact`} label={international ? "E-mail родителя" : "Телефон или e-mail"} required error={errors.contact}>
         <input
-          type="text"
-          placeholder="+7 900 000-00-00 или mail@example.com"
-          autoComplete="tel"
+          type={international ? "email" : "text"}
+          id={`${formId}-contact`}
+          placeholder={international ? "mail@example.com" : "+7 900 000-00-00 или mail@example.com"}
+          autoComplete={international ? "email" : "tel"}
           value={fields.contact}
           onChange={set("contact")}
           className={inputClass(!!errors.contact)}
         />
       </Field>
 
-      <Field label="Какой трек интересует?" error={errors.track}>
+      <Field fieldId={`${formId}-track`} label="Какой трек интересует?" error={errors.track}>
         <select
+          id={`${formId}-track`}
           value={fields.track}
           onChange={set("track")}
           className={inputClass(!!errors.track)}
         >
           {TRACKS.map((t) => (
-            <option key={t.value} value={t.value}>{t.label}</option>
+            <option key={t.value} value={t.value}>{international && t.value === "" ? "Помогите подобрать курс" : t.label}</option>
           ))}
         </select>
       </Field>
 
-      <Field label="Комментарий (необязательно)" error={errors.message}>
+      <Field fieldId={`${formId}-message`} label="Комментарий (необязательно)" error={errors.message}>
         <textarea
-          placeholder="Возраст ребёнка, опыт, вопросы..."
-          rows={3}
+          id={`${formId}-message`}
+          placeholder={international ? "Страна, город или часовой пояс, местное время, класс ребёнка, опыт, телефон с кодом страны (по желанию)..." : "Возраст ребёнка, опыт, вопросы..."}
+          rows={international ? 5 : 3}
           value={fields.message}
           onChange={set("message")}
           className={cn(inputClass(!!errors.message), "resize-none")}
@@ -298,7 +307,7 @@ export function TrialForm({
       </button>
 
       <p className="text-center text-xs text-[var(--color-text-muted)]">
-        Ответим в течение часа. Без спама.
+        {international ? "Свяжемся с вами и согласуем доступное время." : "Ответим в течение часа. Без спама."}
       </p>
     </form>
   );
