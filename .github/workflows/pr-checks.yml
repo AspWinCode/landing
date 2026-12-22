@@ -19,9 +19,9 @@ jobs:
         run: |
           docker build --target builder --tag landing-pr-builder .
           docker build --tag landing-pr .
-      - name: Check TypeScript and changed landing page
+      - name: Check TypeScript and landing pages
         run: |
-          docker run --rm --entrypoint sh landing-pr-builder -c 'node node_modules/typescript/bin/tsc --noEmit --incremental false && node node_modules/eslint/bin/eslint.js src/app/shkola-programmirovaniya-irkutsk/page.tsx'
+          docker run --rm --entrypoint sh landing-pr-builder -c 'node node_modules/typescript/bin/tsc --noEmit --incremental false && node node_modules/eslint/bin/eslint.js src/app/shkola-programmirovaniya-irkutsk/page.tsx src/app/programmirovanie-na-russkom-za-rubezhom/page.tsx src/app/programmirovanie-dlya-detej/page.tsx src/app/sitemap.ts src/components/forms/TrialForm.tsx src/components/layout/Footer.tsx'
       - name: Start isolated local server
         run: |
           docker run -d --name landing-pr --publish 127.0.0.1:4179:3000 -e PORTAL_API_URL=http://127.0.0.1:9 landing-pr
@@ -90,6 +90,8 @@ jobs:
               print("Canonical, sitemap, linked pages and trial modal OK; no lead submitted")
               browser.close()
           PY
+      - name: Verify Russian-language international landing and mocked form payload
+        run: python .github/tests/abroad-smoke.py
       - name: Print local server diagnostics on failure
         if: failure()
         run: docker logs landing-pr || true

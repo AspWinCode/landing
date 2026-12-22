@@ -319,6 +319,16 @@ export default async function ProgrammirovaniyaDlyaDetejPage() {
           </div>
         </section>
 
+        <section className="py-10" aria-label="Обучение за рубежом">
+          <div className="container max-w-3xl">
+            <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+              <h2 className="text-xl font-extrabold mb-2 text-[var(--color-text-primary)]">Ребёнок живёт за границей?</h2>
+              <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed mb-3">Узнайте, как учиться на русском языке, выбрать курс по уровню знаний и согласовать время занятий из другой страны.</p>
+              <Link href="/programmirovanie-na-russkom-za-rubezhom" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--color-brand)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">Программирование на русском за рубежом <ArrowRight size={16} aria-hidden="true" className="shrink-0" /></Link>
+            </div>
+          </div>
+        </section>
+
         {/* ── FAQ ── */}
         <section className="py-16 md:py-20 bg-[var(--color-bg-subtle)]">
           <div className="container max-w-3xl">
