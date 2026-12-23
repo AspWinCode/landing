@@ -4,7 +4,7 @@ import { useEffect, useState, useRef, useId } from "react";
 import { ArrowRight, CheckCircle, Warning } from "@phosphor-icons/react";
 import { buttonClass } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, type EventParams } from "@/lib/analytics";
 import { getStoredUtm } from "@/lib/utm";
 
 const MOON_VK_PIXEL_ID = "3829068";
@@ -68,7 +68,8 @@ export function TrialForm({
   initialTrack = "",
   trialLesson,
   international = false,
-}: { initialTrack?: "" | "roblox" | "oge"; trialLesson?: "moon"; international?: boolean } = {}) {
+  surface = "page",
+}: { initialTrack?: "" | "roblox" | "oge"; trialLesson?: "moon"; international?: boolean; surface?: "page" | "modal" } = {}) {
   const formId = useId();
   const [fields, setFields] = useState({
     name: "", contact: "", track: initialTrack as string, message: "",
@@ -79,7 +80,46 @@ export function TrialForm({
   const [serverError, setServerError] = useState("");
   const hpRef = useRef<HTMLInputElement>(null);
   const startedRef = useRef(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const viewedRef = useRef(false);
+  const submittingRef = useRef(false);
   const moonPixelStarted = useRef(false);
+  const variant = international ? "abroad" : trialLesson === "moon" ? "moon" : "standard";
+  // Allowlisted metadata only. Never include contact, name, comment, or input values.
+  const params = (track: string): EventParams => ({
+    form: "trial", surface, variant,
+    track: TRACKS.some((t) => t.value === track) && track ? track : "unspecified",
+    ...(international ? { location: "abroad" } : {}),
+  });
+  const trackTrial = (event: "form_start" | "lead_submit" | "lead_submit_error", extra: EventParams = {}) => {
+    const metadata = { ...params(fields.track), ...extra };
+    trackEvent(event, metadata); // preserve pre-existing GA / Metrica reports
+    trackEvent(`trial_${event}`, metadata); // isolate trial from the contact form
+  };
+  useEffect(() => {
+    const element = formRef.current;
+    if (!element || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.1) || viewedRef.current) return;
+      viewedRef.current = true;
+      trackEvent("trial_form_view", { form: "trial", surface, variant, track: initialTrack || "unspecified" });
+      observer.disconnect();
+    }, { threshold: 0.1 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [initialTrack, surface, variant]);
+
+  const ensureView = () => {
+    if (viewedRef.current) return;
+    viewedRef.current = true;
+    trackEvent("trial_form_view", params(fields.track));
+  };
+  const ensureStart = () => {
+    ensureView();
+    if (startedRef.current) return;
+    startedRef.current = true;
+    trackTrial("form_start");
+  };
 
   useEffect(() => {
     if (trialLesson !== "moon" || moonPixelStarted.current) return;
@@ -98,11 +138,8 @@ export function TrialForm({
     }
   }, [trialLesson]);
 
-  const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    if (!startedRef.current) {
-      startedRef.current = true;
-      trackEvent("form_start", { form: "trial", track: fields.track || "unspecified", ...(international ? { location: "abroad" } : {}) });
-    }
+  const set = (k: string, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    ensureStart();
     setFields((f) => ({ ...f, [k]: e.target.value }));
     if (errors[k]) setErrors((err) => ({ ...err, [k]: "" }));
   };
@@ -118,9 +155,19 @@ export function TrialForm({
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submittingRef.current || status === "success") return;
+    ensureStart();
     const errs = validate();
-    if (Object.keys(errs).length) { setErrors(errs); return; }
+    if (Object.keys(errs).length) {
+      setErrors(errs);
+      trackEvent("trial_form_validation_error", {
+        ...params(fields.track), invalid_name: !!errs.name,
+        invalid_contact: !!errs.contact, invalid_consent: !!errs.consent,
+      });
+      return;
+    }
 
+    submittingRef.current = true;
     setStatus("loading");
     setServerError("");
     const honeypot = hpRef.current?.value ?? "";
@@ -146,10 +193,10 @@ export function TrialForm({
         }),
       });
       const data = await res.json();
-      if (!res.ok) {
-        setServerError(data.error || "Ошибка сервера");
+      if (!res.ok || data?.ok !== true) {
+        setServerError(data?.error || "Ошибка сервера");
         setStatus("error");
-        trackEvent("lead_submit_error", { form: "trial" });
+        trackTrial("lead_submit_error", { reason: "server" });
         return;
       }
       setStatus("success");
@@ -160,11 +207,13 @@ export function TrialForm({
           // A tracking failure is not a lead submission failure.
         }
       }
-      trackEvent("lead_submit", { form: "trial", track: fields.track || "unspecified", ...(international ? { location: "abroad" } : {}) });
+      if (!honeypot) trackTrial("lead_submit");
     } catch {
       setServerError("Не удалось отправить заявку. Попробуйте позже или напишите нам напрямую.");
       setStatus("error");
-      trackEvent("lead_submit_error", { form: "trial" });
+      trackTrial("lead_submit_error", { reason: "network" });
+    } finally {
+      submittingRef.current = false;
     }
   };
 
@@ -184,7 +233,7 @@ export function TrialForm({
   }
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-5">
+    <form ref={formRef} onSubmit={submit} noValidate className="flex flex-col gap-5">
       {/* Honeypot — скрыто от людей, видно ботам */}
       <input
         ref={hpRef}
@@ -203,8 +252,8 @@ export function TrialForm({
           placeholder="Например: Елена"
           autoComplete="name"
           value={fields.name}
-          onChange={set("name")}
-          className={inputClass(!!errors.name)}
+          onChange={(e) => set("name", e)}
+          className={cn(inputClass(!!errors.name), "ym-disable-keys")}
         />
       </Field>
 
@@ -215,8 +264,8 @@ export function TrialForm({
           placeholder={international ? "mail@example.com" : "+7 900 000-00-00 или mail@example.com"}
           autoComplete={international ? "email" : "tel"}
           value={fields.contact}
-          onChange={set("contact")}
-          className={inputClass(!!errors.contact)}
+          onChange={(e) => set("contact", e)}
+          className={cn(inputClass(!!errors.contact), "ym-disable-keys")}
         />
       </Field>
 
@@ -224,7 +273,7 @@ export function TrialForm({
         <select
           id={`${formId}-track`}
           value={fields.track}
-          onChange={set("track")}
+          onChange={(e) => set("track", e)}
           className={inputClass(!!errors.track)}
         >
           {TRACKS.map((t) => (
@@ -239,8 +288,8 @@ export function TrialForm({
           placeholder={international ? "Страна, город или часовой пояс, местное время, класс ребёнка, опыт, телефон с кодом страны (по желанию)..." : "Возраст ребёнка, опыт, вопросы..."}
           rows={international ? 5 : 3}
           value={fields.message}
-          onChange={set("message")}
-          className={cn(inputClass(!!errors.message), "resize-none")}
+          onChange={(e) => set("message", e)}
+          className={cn(inputClass(!!errors.message), "resize-none", "ym-disable-keys")}
         />
       </Field>
 
@@ -251,7 +300,7 @@ export function TrialForm({
             <input
               type="checkbox"
               checked={consent}
-              onChange={(e) => { setConsent(e.target.checked); if (errors.consent) setErrors((err) => ({ ...err, consent: "" })); }}
+              onChange={(e) => { ensureStart(); setConsent(e.target.checked); if (errors.consent) setErrors((err) => ({ ...err, consent: "" })); }}
               className="sr-only"
             />
             <div className={cn(

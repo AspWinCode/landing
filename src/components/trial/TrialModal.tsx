@@ -33,7 +33,7 @@ export function TrialModal() {
         <p className="text-sm text-[var(--color-text-muted)] mb-6">
           Заполните форму — ответим в течение часа
         </p>
-        <TrialForm />
+        <TrialForm surface="modal" />
       </div>
     </div>
   );
