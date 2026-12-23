@@ -46,14 +46,14 @@ export function ContactForm() {
         body: JSON.stringify({ ...fields, _hp: hp, track: "contact-form", ...getStoredUtm() }),
       });
       const data = await res.json();
-      if (!res.ok) {
-        setServerError(data.error || "Ошибка");
+      if (!res.ok || data?.ok !== true) {
+        setServerError(data?.error || "Ошибка");
         setStatus("error");
         trackEvent("lead_submit_error", { form: "contact" });
         return;
       }
       setStatus("success");
-      trackEvent("lead_submit", { form: "contact" });
+      if (!hp) trackEvent("lead_submit", { form: "contact" });
     } catch {
       setServerError("Не удалось отправить. Напишите нам в Telegram.");
       setStatus("error");
@@ -97,7 +97,7 @@ export function ContactForm() {
           autoComplete="name"
           value={fields.name}
           onChange={set("name")}
-          className={inputClass(!!errors.name)}
+          className={cn(inputClass(!!errors.name), "ym-disable-keys")}
         />
         {errors.name && (
           <p className="text-xs text-red-500 flex items-center gap-1">
@@ -116,7 +116,7 @@ export function ContactForm() {
           autoComplete="tel"
           value={fields.contact}
           onChange={set("contact")}
-          className={inputClass(!!errors.contact)}
+          className={cn(inputClass(!!errors.contact), "ym-disable-keys")}
         />
         {errors.contact && (
           <p className="text-xs text-red-500 flex items-center gap-1">
@@ -134,7 +134,7 @@ export function ContactForm() {
           rows={4}
           value={fields.message}
           onChange={set("message")}
-          className={cn(inputClass(false), "resize-none")}
+          className={cn(inputClass(false), "resize-none", "ym-disable-keys")}
         />
       </div>
 
