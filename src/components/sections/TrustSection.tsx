@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ShieldCheck, Baby } from "@phosphor-icons/react/dist/ssr";
 
 export function TrustSection() {
@@ -14,14 +13,14 @@ export function TrustSection() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {/* Образовательная лицензия */}
-          <div className="bg-[var(--color-surface)] rounded-2xl border border-[var(--color-border)] shadow-[var(--shadow-card)] p-8 flex flex-col gap-6">
+          <div className="bg-[var(--color-surface)] rounded-2xl border border-[var(--color-border)] shadow-[var(--shadow-card)] min-w-0 p-5 sm:p-8 flex flex-col gap-6">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-xl bg-[var(--color-violet-50)] flex items-center justify-center shrink-0">
                 <ShieldCheck size={24} weight="fill" className="text-[var(--color-brand)]" />
               </div>
-              <div>
+              <div className="min-w-0 break-words">
                 <h3 className="text-xl font-extrabold text-[var(--color-text-primary)] mb-1">
                   Образовательная лицензия
                 </h3>
@@ -31,7 +30,7 @@ export function TrustSection() {
               </div>
             </div>
 
-            <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
+            <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed break-words">
               TirSkix Academy работает на основании государственной лицензии на осуществление
               образовательной деятельности. Это означает, что наши программы проверены
               и соответствуют стандартам качества.
@@ -51,32 +50,16 @@ export function TrustSection() {
               ))}
             </ul>
 
-            {/* Сертификат */}
-            <div className="mt-2">
-              <p className="text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-wide mb-3">
-                Наш сертификат
-              </p>
-              <div className="rounded-xl overflow-hidden border border-[var(--color-border)]">
-                <Image
-                  src="/images/license.png"
-                  alt="Образовательная лицензия TirSkix Academy"
-                  width={1492}
-                  height={1054}
-                  className="w-full h-auto"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-              </div>
-            </div>
           </div>
 
           {/* Материнский капитал */}
-          <div className="bg-[var(--color-surface)] rounded-2xl border border-[var(--color-border)] shadow-[var(--shadow-card)] p-8 flex flex-col gap-6">
+          <div className="bg-[var(--color-surface)] rounded-2xl border border-[var(--color-border)] shadow-[var(--shadow-card)] min-w-0 p-5 sm:p-8 flex flex-col gap-6">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
                 style={{ background: "color-mix(in srgb, var(--color-track-studio) 12%, transparent)" }}>
                 <Baby size={24} weight="fill" className="text-[var(--color-track-studio)]" />
               </div>
-              <div>
+              <div className="min-w-0 break-words">
                 <h3 className="text-xl font-extrabold text-[var(--color-text-primary)] mb-1">
                   Материнский капитал
                 </h3>
@@ -86,7 +69,7 @@ export function TrustSection() {
               </div>
             </div>
 
-            <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
+            <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed break-words">
               Вы можете оплатить обучение ребёнка средствами материнского (семейного) капитала.
               Мы работаем с Социальным фондом России напрямую — без лишних бумаг и задержек.
             </p>
