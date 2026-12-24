@@ -200,6 +200,8 @@ export default async function OgePage() {
             <ul className="space-y-2">
               <li><Link href="/blog/kak-podgotovitsya-k-oge-po-informatike" className="text-[var(--color-brand)] underline underline-offset-4">План подготовки к ОГЭ по информатике на шесть месяцев</Link></li>
               <li><Link href="/blog/grafy-i-derevya-zadaniya-s-grafami-na-oge-po-informatike-2026" className="text-[var(--color-brand)] underline underline-offset-4">Графы и деревья: разбор на двух задачах</Link></li>
+              <li><Link href="/blog/logicheskie-operatsii-oge-informatika-razbor-zadaniy-2026#article-practice" className="text-[var(--color-brand)] underline underline-offset-4">Логические операции: проверь условие</Link></li>
+              <li><Link href="/blog/sistemy-schisleniya-oge-dvoichnaya-vosemchernaya-shestnadtsaterychnaya-2026#article-practice" className="text-[var(--color-brand)] underline underline-offset-4">Системы счисления: переведи число самостоятельно</Link></li>
             </ul>
           </div>
         </section>

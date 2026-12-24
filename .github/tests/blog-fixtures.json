@@ -1,0 +1,96 @@
+[
+  {
+    "id": 17,
+    "slug": "grafy-i-derevya-zadaniya-s-grafami-na-oge-po-informatike-2026",
+    "title": "Граф и дерево: разбираем задания с графами на ОГЭ по информатике",
+    "category": {
+      "id": 2,
+      "name": "Подготовка к экзаменам",
+      "slug": "podgotovka-k-ekzamenam"
+    },
+    "published_at": "2026-08-02T10:02:31.320080+00:00"
+  },
+  {
+    "id": 3,
+    "slug": "kak-podgotovitsya-k-oge-po-informatike",
+    "title": "Как подготовиться к ОГЭ по информатике с нуля за 6 месяцев",
+    "category": null,
+    "published_at": "2026-07-28T11:15:47.099733+00:00"
+  },
+  {
+    "id": 100,
+    "slug": "logicheskie-operatsii-oge-informatika-razbor-zadaniy-2026",
+    "title": "Логические операции в ОГЭ по информатике: разбор заданий",
+    "category": {
+      "id": 2,
+      "name": "Подготовка к экзаменам",
+      "slug": "podgotovka-k-ekzamenam"
+    },
+    "published_at": "2026-12-22T05:00:09.482088+00:00"
+  },
+  {
+    "id": 99,
+    "slug": "sistemy-schisleniya-oge-dvoichnaya-vosemchernaya-shestnadtsaterychnaya-2026",
+    "title": "Системы счисления для ОГЭ: двоичная, восьмеричная, шестнадцатеричная",
+    "category": {
+      "id": 2,
+      "name": "Подготовка к экзаменам",
+      "slug": "podgotovka-k-ekzamenam"
+    },
+    "published_at": "2026-12-21T05:00:15.525946+00:00"
+  },
+  {
+    "id": 61,
+    "slug": "kak-sozdat-svoyu-pervuyu-igr-u-na-python-poshagovyy-gayd-2026",
+    "title": "Как создать свою первую игру на Python: пошаговый гайд",
+    "category": {
+      "id": 3,
+      "name": "Для учеников",
+      "slug": "dlya-uchenikov"
+    },
+    "published_at": "2026-08-25T08:50:14.247381+00:00"
+  },
+  {
+    "id": 64,
+    "slug": "cikly-v-programmirovanii-for-i-while-prostymi-slovami-2026",
+    "title": "Циклы в программировании: учимся работать с for и while",
+    "category": {
+      "id": 3,
+      "name": "Для учеников",
+      "slug": "dlya-uchenikov"
+    },
+    "published_at": "2026-08-28T20:07:07.049207+00:00"
+  },
+  {
+    "id": 2,
+    "slug": "python-dlya-detej-kak-nachat",
+    "title": "Python для детей: почему именно Python и как начать с нуля",
+    "category": null,
+    "published_at": "2026-07-28T11:15:47.280637+00:00"
+  },
+  {
+    "id": 9,
+    "slug": "gdevelop-pervaya-igra-bez-opyta",
+    "title": "GDevelop: как создать свою первую игру без опыта программирования",
+    "category": null,
+    "published_at": "2026-07-28T11:15:46.014025+00:00"
+  },
+  {
+    "id": 66,
+    "slug": "git-dlya-shkolnikov-zachem-eto-nuzhno-i-kak-nachat-2026",
+    "title": "Git для школьников: зачем это нужно и как начать",
+    "category": {
+      "id": 3,
+      "name": "Для учеников",
+      "slug": "dlya-uchenikov"
+    },
+    "published_at": "2026-09-02T12:40:53.706486+00:00"
+  },
+  {
+    "id": 999999,
+    "slug": "bez-praktiki-test",
+    "title": "Обычная статья",
+    "category": null,
+    "published_at": "2026-12-01T00:00:00Z"
+  }
+]

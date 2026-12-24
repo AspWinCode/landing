@@ -1,3 +1,4 @@
+import { CourseArticleLinks } from "@/components/BlogLearningPath";
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -57,6 +58,11 @@ export default async function ProgrammistPage() {
       <Header />
       <main>
         <TrackPage track={pageTrack} />
+        <CourseArticleLinks links={[
+          { href: "/blog/python-dlya-detej-kak-nachat#article-practice", label: "Первый маленький алгоритм на Python" },
+          { href: "/blog/cikly-v-programmirovanii-for-i-while-prostymi-slovami-2026#article-practice", label: "Попробовать предсказать результат цикла" },
+          { href: "/blog/kak-sozdat-svoyu-pervuyu-igr-u-na-python-poshagovyy-gayd-2026#article-practice", label: "Правила первой игры на Python" },
+        ]} />
       </main>
       <Footer />
     </>
