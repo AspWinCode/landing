@@ -1,3 +1,4 @@
+import { CourseArticleLinks } from "@/components/BlogLearningPath";
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -81,6 +82,9 @@ export default async function GameStudioPage() {
           </div>
         </section>
         <TrackPage track={pageTrack} />
+        <CourseArticleLinks links={[
+          { href: "/blog/gdevelop-pervaya-igra-bez-opyta#article-practice", label: "События в GDevelop: придумать игровую механику" },
+        ]} />
       </main>
       <Footer />
     </>

@@ -8,6 +8,8 @@ import { buttonClass } from "@/components/ui/Button";
 import { ArrowRight, ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import { getPortalPosts, getPortalPost } from "@/lib/portal";
 import { OGE_TRIAL_HREF } from "@/lib/trial-links";
+import { getBlogLearningPath } from "@/lib/blog-learning-paths";
+import { BlogPractice, BlogNextSteps } from "@/components/BlogLearningPath";
 
 export const revalidate = 3600;
 
@@ -50,6 +52,11 @@ export default async function BlogPostPage({ params }: Props) {
   const post = await getPortalPost(slug);
   if (!post) notFound();
   const isOgeTrialPost = OGE_TRIAL_POSTS.has(slug);
+  const learningPath = getBlogLearningPath(slug);
+  const allPosts = learningPath ? await getPortalPosts() : [];
+  const related = (learningPath?.related ?? []).flatMap((relatedSlug) =>
+    allPosts.find((p) => p.slug === relatedSlug && p.slug !== slug) ?? []
+  );
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -124,6 +131,7 @@ export default async function BlogPostPage({ params }: Props) {
           {/* Content */}
           <div className="py-8 md:py-12">
             <div className="container max-w-2xl">
+              {learningPath && <BlogPractice path={learningPath} />}
               {post.content ? (
                 <div
                   className="prose-custom space-y-5 text-[var(--color-text-secondary)] leading-relaxed [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:text-[var(--color-text-primary)] [&_h2]:mt-8 [&_h2]:mb-3 [&_p]:text-base [&_img]:rounded-xl [&_img]:my-4 [&_a]:text-[var(--color-brand)] [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5"
@@ -140,7 +148,7 @@ export default async function BlogPostPage({ params }: Props) {
         </article>
 
         {/* CTA */}
-        {(() => {
+        {learningPath ? <BlogNextSteps path={learningPath} related={related} /> : (() => {
           const cat = post.category?.slug;
           const isExam = cat === "podgotovka-k-ekzamenam";
           return (
@@ -184,8 +192,8 @@ export default async function BlogPostPage({ params }: Props) {
               <ArrowLeft size={16} weight="bold" />
               Все статьи
             </Link>
-            <Link href={isOgeTrialPost ? OGE_TRIAL_HREF : "/besplatnyj-probnyj-urok"} className={buttonClass("primary", "sm", "group inline-flex")}>
-              {isOgeTrialPost ? "Пробный урок по ОГЭ" : "Пробный урок бесплатно"}
+            <Link href={learningPath?.trialHref ?? (isOgeTrialPost ? OGE_TRIAL_HREF : "/besplatnyj-probnyj-urok")} className={buttonClass("primary", "sm", "group inline-flex text-center whitespace-normal")}>
+              {(learningPath?.trialHref === OGE_TRIAL_HREF || isOgeTrialPost) ? "Пробный урок по ОГЭ" : "Пробный урок бесплатно"}
               <ArrowRight size={16} weight="bold" className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>

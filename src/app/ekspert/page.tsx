@@ -1,3 +1,4 @@
+import { CourseArticleLinks } from "@/components/BlogLearningPath";
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -56,6 +57,9 @@ export default async function EkspertPage() {
       <Header />
       <main>
         <TrackPage track={pageTrack} />
+        <CourseArticleLinks links={[
+          { href: "/blog/git-dlya-shkolnikov-zachem-eto-nuzhno-i-kak-nachat-2026#article-practice", label: "Git: разобраться с версиями проекта" },
+        ]} />
       </main>
       <Footer />
     </>
