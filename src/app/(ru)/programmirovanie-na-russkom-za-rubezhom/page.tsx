@@ -116,6 +116,7 @@ export default function AbroadPage() {
                   <TrackedLink href="#trial" eventName="cta_click" eventParams={{ location: "abroad_hero" }} className={buttonClass("primary", "lg", "px-4 max-w-full text-center")}>Бесплатный пробный урок <ArrowRight size={20} aria-hidden="true" className="shrink-0" /></TrackedLink>
                   <a href="#tracks" className={buttonClass("outline", "lg", "px-4 max-w-full text-center")}>Как выбрать курс</a>
                 </div>
+                <p className="mt-4 text-sm text-[var(--color-text-secondary)]">Ребёнку удобнее заниматься на английском? <Link href="/en" hrefLang="en" lang="en" className="font-bold text-[var(--color-brand)] underline underline-offset-4">English-language programmes →</Link></p>
               </div>
               <div className="min-w-0 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 md:p-8 shadow-[var(--shadow-card)]">
                 <h2 className="text-2xl font-extrabold mb-5 text-[var(--color-text-primary)]">Подходит семье, если важно</h2>

@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/legal/"],
+        disallow: ["/api/", "/legal/", "/en/privacy"],
       },
     ],
     sitemap: "https://tirskix-academy.com/sitemap.xml",

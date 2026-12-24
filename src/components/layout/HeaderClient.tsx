@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { localizedPath } from "@/lib/languages";
 import { useState } from "react";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { buttonClass } from "@/components/ui/Button";
@@ -21,6 +23,7 @@ interface HeaderClientProps {
 
 export function HeaderClient({ navLinks, ctaLabel, ctaHref }: HeaderClientProps) {
   const { theme, toggle } = useTheme();
+  const path = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -32,11 +35,11 @@ export function HeaderClient({ navLinks, ctaLabel, ctaHref }: HeaderClientProps)
           className="flex items-center shrink-0"
           aria-label="TirSkix Academy — главная"
         >
-          <img src="/logo.svg" alt="TirSkix Academy" width={405} height={84} className="site-logo h-[22px] sm:h-8 w-auto" />
+          <img src="/logo.svg" alt="TirSkix Academy" width={405} height={84} className="site-logo h-[18px] sm:h-8 w-auto" />
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-0.5" aria-label="Основное меню">
+        <nav className="hidden xl:flex items-center gap-0.5" aria-label="Основное меню">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -49,10 +52,11 @@ export function HeaderClient({ navLinks, ctaLabel, ctaHref }: HeaderClientProps)
         </nav>
 
         {/* Right actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <Link href={localizedPath(path, "en")} hrefLang="en" lang="en" aria-label="English version" className="rounded-lg text-xs font-extrabold border border-[var(--color-border)] px-2 py-2 hover:text-[var(--color-brand)]">EN</Link>
           <button
             onClick={toggle}
-            className="w-9 h-9 flex items-center justify-center rounded-lg text-[var(--color-text-muted)] hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-brand)] transition-colors"
+            className="w-8 sm:w-9 h-9 flex items-center justify-center rounded-lg text-[var(--color-text-muted)] hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-brand)] transition-colors"
             aria-label={theme === "light" ? "Включить тёмную тему" : "Включить светлую тему"}
           >
             {theme === "light"
@@ -62,7 +66,7 @@ export function HeaderClient({ navLinks, ctaLabel, ctaHref }: HeaderClientProps)
 
           <TrackedLink
             href={ctaHref}
-            className={cn(buttonClass("primary", "sm"), "inline-flex")}
+            className={buttonClass("primary", "sm", "inline-flex text-xs px-2 sm:text-sm sm:px-4 whitespace-nowrap")}
             eventName="cta_click"
             eventParams={{ location: "header" }}
           >
@@ -71,7 +75,7 @@ export function HeaderClient({ navLinks, ctaLabel, ctaHref }: HeaderClientProps)
 
           <button
             onClick={() => setMenuOpen((v) => !v)}
-            className="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)] transition-colors"
+            className="xl:hidden w-8 h-9 sm:w-9 flex items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)] transition-colors"
             aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}
             aria-expanded={menuOpen}
           >
@@ -83,7 +87,7 @@ export function HeaderClient({ navLinks, ctaLabel, ctaHref }: HeaderClientProps)
       {/* Mobile menu */}
       <div
         className={cn(
-          "lg:hidden overflow-hidden transition-all duration-300 border-t border-[var(--color-border)]",
+          "xl:hidden overflow-hidden transition-all duration-300 border-t border-[var(--color-border)]",
           menuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0 pointer-events-none"
         )}
         aria-hidden={!menuOpen}

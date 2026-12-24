@@ -12,7 +12,7 @@ import { TrialModal } from "@/components/trial/TrialModal";
 import { TrialClickInterceptor } from "@/components/trial/TrialClickInterceptor";
 import { getPortalSettings, getCmsPage } from "@/lib/portal";
 import { generateThemeCss } from "@/lib/theme";
-import "./globals.css";
+import "../globals.css";
 
 const manrope = Manrope({
   subsets: ["latin", "cyrillic"],
@@ -57,10 +57,12 @@ export const metadata: Metadata = {
     locale: "ru_RU",
     siteName: "TirSkix Academy",
     url: "https://tirskix-academy.com/",
+    images: [{ url: "https://tirskix-academy.com/opengraph-image", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     site: "@tirskix_academy",
+    images: ["https://tirskix-academy.com/opengraph-image"],
   },
   robots: { index: true, follow: true },
   verification: {

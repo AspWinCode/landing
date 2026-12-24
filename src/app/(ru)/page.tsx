@@ -64,7 +64,7 @@ const homeJsonLd = {
         contactType: "customer service",
         telephone: "+7 904 115-83-88",
         email: "director@academy-wincode.com",
-        availableLanguage: "Russian",
+        availableLanguage: ["Russian", "English"],
       },
       sameAs: ["https://t.me/academy_wincode", "https://vk.ru/tirskix_academy"],
     },
