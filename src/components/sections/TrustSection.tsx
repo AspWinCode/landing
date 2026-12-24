@@ -25,15 +25,15 @@ export function TrustSection() {
                   Образовательная лицензия
                 </h3>
                 <p className="text-sm text-[var(--color-text-muted)]">
-                  Официально лицензированная образовательная организация
+                  Лицензия на образовательную деятельность
                 </p>
               </div>
             </div>
 
             <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed break-words">
-              TirSkix Academy работает на основании государственной лицензии на осуществление
-              образовательной деятельности. Это означает, что наши программы проверены
-              и соответствуют стандартам качества.
+              Образовательные услуги TirSkix Academy оказывает ИП Тирских Кирилл Сергеевич.
+              Лицензия предоставлена Министерством образования Иркутской области на дополнительное
+              образование детей и взрослых.
             </p>
 
             <ul className="space-y-2 text-sm text-[var(--color-text-secondary)]">
@@ -50,6 +50,46 @@ export function TrustSection() {
               ))}
             </ul>
 
+            <div className="mt-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-4 sm:p-5 space-y-3 min-w-0">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
+                Реквизиты лицензии
+              </p>
+              <p className="text-base sm:text-lg font-extrabold text-[var(--color-text-primary)] break-words">
+                № Л035-01220-38/01046753
+              </p>
+              <dl className="space-y-2 text-sm text-[var(--color-text-secondary)]">
+                <div>
+                  <dt className="text-xs text-[var(--color-text-muted)]">Дата предоставления</dt>
+                  <dd>6 февраля 2024 года</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-[var(--color-text-muted)]">Приказ</dt>
+                  <dd>№ 55-29-мпр-л от 06.02.2024</dd>
+                </div>
+              </dl>
+              <div className="grid gap-2">
+                <a
+                  href="https://islod.obrnadzor.gov.ru/rlic/details/248be10f-bccc-4089-46da-90db986ac6f7/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg bg-[var(--color-brand)] text-white text-center px-3 py-2.5 text-sm font-semibold break-words focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)]"
+                >
+                  Проверить в реестре Рособрнадзора ↗
+                </a>
+                <a
+                  href="/documents/license-extract-public.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  className="rounded-lg border border-[var(--color-border)] text-[var(--color-brand)] text-center px-3 py-2.5 text-sm font-semibold break-words focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)]"
+                >
+                  Открыть копию выписки (PDF) ↗
+                </a>
+              </div>
+              <p className="text-xs leading-relaxed text-[var(--color-text-muted)]">
+                Копия выписки от 06.02.2024 с закрытым адресом. Электронная подпись оригинала
+                в копии не сохраняется. Актуальный статус проверяйте в реестре.
+              </p>
+            </div>
           </div>
 
           {/* Материнский капитал */}
