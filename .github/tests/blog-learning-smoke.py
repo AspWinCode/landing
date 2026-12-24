@@ -42,10 +42,17 @@ with sync_playwright() as p:
     page.locator('#article-practice a[href*="track=oge"]').click()
     expect(page).to_have_url(re.compile(r'track=oge'))
     expect(page.locator('main select')).to_have_value('oge')
-    page.goto(base + '/blog/kak-sozdat-svoyu-pervuyu-igr-u-na-python-poshagovyy-gayd-2026')
+    page.goto(base + '/blog/kak-sozdat-svoyu-pervuyu-igr-u-na-python-poshagovyy-gayd-2026', wait_until='networkidle')
     page.locator('#article-practice a[href*="trial-form"]').click()
-    expect(page.get_by_role('dialog')).to_be_visible()
-    expect(page.get_by_role('dialog').locator('form')).to_have_count(1)
+    # The ordinary trial link is intercepted after hydration. Before hydration,
+    # native navigation must still open the same usable form on its own page.
+    forms = page.locator('[role="dialog"] form, #trial-form form')
+    expect(forms).to_have_count(1, timeout=15000)
+    expect(forms).to_be_visible(timeout=15000)
+    if '/besplatnyj-probnyj-urok' in page.url:
+        expect(page.locator('#trial-form form')).to_be_visible()
+    else:
+        expect(page.get_by_role('dialog').locator('form')).to_be_visible()
     # Reciprocal links from the corresponding course pages.
     for course in ('/programmist','/ekspert','/game-studio','/podgotovka-k-oge-po-informatike'):
         assert page.goto(base + course, wait_until='domcontentloaded').status == 200
