@@ -90,6 +90,8 @@ jobs:
               print("Canonical, sitemap, linked pages and trial modal OK; no lead submitted")
               browser.close()
           PY
+      - name: Verify retired trust image is not served
+        run: python .github/tests/trust-image-smoke.py
       - name: Verify Russian-language international landing and mocked form payload
         run: python .github/tests/abroad-smoke.py
       - name: Verify isolated trial analytics funnel

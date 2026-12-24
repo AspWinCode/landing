@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ShieldCheck, Baby } from "@phosphor-icons/react/dist/ssr";
 
 export function TrustSection() {
@@ -51,22 +50,6 @@ export function TrustSection() {
               ))}
             </ul>
 
-            {/* Сертификат */}
-            <div className="mt-2">
-              <p className="text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-wide mb-3">
-                Наш сертификат
-              </p>
-              <div className="rounded-xl overflow-hidden border border-[var(--color-border)]">
-                <Image
-                  src="/images/license.png"
-                  alt="Образовательная лицензия TirSkix Academy"
-                  width={1492}
-                  height={1054}
-                  className="w-full h-auto"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-              </div>
-            </div>
           </div>
 
           {/* Материнский капитал */}
