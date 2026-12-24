@@ -20,10 +20,18 @@ with sync_playwright() as p:
         expect(trust.get_by_role("heading", name="Материнский капитал")).to_be_visible()
         assert "license.png" not in trust.inner_html()
         expect(trust.get_by_text("Наш сертификат", exact=True)).to_have_count(0)
+        expect(trust.get_by_text("№ Л035-01220-38/01046753", exact=True)).to_be_visible()
+        expect(trust.get_by_text("ИП Тирских Кирилл Сергеевич", exact=False)).to_be_visible()
+        expect(trust.get_by_role("link", name="Проверить в реестре Рособрнадзора", exact=False)).to_have_attribute("href", "https://islod.obrnadzor.gov.ru/rlic/details/248be10f-bccc-4089-46da-90db986ac6f7/")
+        expect(trust.get_by_role("link", name="Открыть копию выписки", exact=False)).to_have_attribute("href", "/documents/license-extract-public.pdf")
+        expect(trust.get_by_text("Актуальный статус проверяйте в реестре", exact=False)).to_be_visible()
         dimensions = trust.evaluate("(el) => ({scroll: el.scrollWidth, client: el.clientWidth})")
         assert dimensions["scroll"] <= dimensions["client"] + 1, (width, dimensions)
         print(f"{width}px: trust section intact, obsolete document absent")
 
+    document = context.request.get(base + "/documents/license-extract-public.pdf")
+    assert document.status == 200 and document.headers["content-type"].startswith("application/pdf")
+    assert document.body().startswith(b"%PDF-")
     assert context.request.get(base + asset).status == 404
     for width in (640, 750, 828, 1080, 1200, 1920):
         url = base + "/_next/image?" + urlencode({"url": asset, "w": width, "q": 75})
