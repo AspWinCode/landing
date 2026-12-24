@@ -20,7 +20,8 @@ with sync_playwright() as p:
         expect(trust.get_by_role("heading", name="Материнский капитал")).to_be_visible()
         assert "license.png" not in trust.inner_html()
         expect(trust.get_by_text("Наш сертификат", exact=True)).to_have_count(0)
-        assert trust.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1")
+        dimensions = trust.evaluate("(el) => ({scroll: el.scrollWidth, client: el.clientWidth})")
+        assert dimensions["scroll"] <= dimensions["client"] + 1, (width, dimensions)
         print(f"{width}px: trust section intact, obsolete document absent")
 
     assert context.request.get(base + asset).status == 404
