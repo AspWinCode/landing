@@ -21,7 +21,7 @@ jobs:
           docker build --tag landing-pr .
       - name: Check TypeScript and landing pages
         run: |
-          docker run --rm --entrypoint sh landing-pr-builder -c 'node node_modules/typescript/bin/tsc --noEmit --incremental false && node .github/tests/analytics-queue.cjs && node node_modules/eslint/bin/eslint.js src/app/shkola-programmirovaniya-irkutsk/page.tsx src/app/programmirovanie-na-russkom-za-rubezhom/page.tsx src/app/programmirovanie-dlya-detej/page.tsx src/app/sitemap.ts src/components/forms/TrialForm.tsx src/components/forms/ContactForm.tsx src/components/trial/TrialModal.tsx src/lib/analytics.ts src/components/layout/Footer.tsx src/lib/blog-learning-paths.ts src/components/BlogLearningPath.tsx "src/app/blog/[slug]/page.tsx" src/app/programmist/page.tsx src/app/ekspert/page.tsx src/app/game-studio/page.tsx src/app/podgotovka-k-oge-po-informatike/page.tsx'
+          docker run --rm --entrypoint sh landing-pr-builder -c 'node node_modules/typescript/bin/tsc --noEmit --incremental false && node .github/tests/analytics-queue.cjs && node node_modules/eslint/bin/eslint.js "src/app/(ru)/shkola-programmirovaniya-irkutsk/page.tsx" "src/app/(ru)/programmirovanie-na-russkom-za-rubezhom/page.tsx" "src/app/(ru)/programmirovanie-dlya-detej/page.tsx" src/app/sitemap.ts src/components/forms/TrialForm.tsx src/components/forms/ContactForm.tsx src/components/trial/TrialModal.tsx src/lib/analytics.ts src/components/layout/Footer.tsx src/app/en src/components/en src/lib/languages.ts src/lib/english-content.ts src/lib/english-seo.ts src/lib/seo.ts src/components/layout/HeaderClient.tsx src/lib/blog-learning-paths.ts src/components/BlogLearningPath.tsx "src/app/(ru)/blog/[slug]/page.tsx" "src/app/(ru)/programmist/page.tsx" "src/app/(ru)/ekspert/page.tsx" "src/app/(ru)/game-studio/page.tsx" "src/app/(ru)/podgotovka-k-oge-po-informatike/page.tsx"'
       - name: Start isolated local server
         run: |
           docker run -d --name landing-pr --publish 127.0.0.1:4179:3000 -e PORTAL_API_URL=http://127.0.0.1:9 landing-pr
@@ -94,19 +94,25 @@ jobs:
         run: python .github/tests/trust-image-smoke.py
       - name: Verify Russian-language international landing and mocked form payload
         run: python .github/tests/abroad-smoke.py
+      - name: Verify English website and international trial
+        run: python .github/tests/english-smoke.py
       - name: Verify isolated trial analytics funnel
         run: python .github/tests/trial-funnel-smoke.py
       - name: Start isolated blog fixture and application
         run: |
-          docker run -d --name landing-blog-pr --publish 127.0.0.1:4182:3000 --entrypoint sh landing-pr-builder -c 'node .github/tests/blog-api-fixture.cjs & PORTAL_API_URL=http://127.0.0.1:4180 NEXT_TELEMETRY_DISABLED=1 npm run dev -- --hostname 0.0.0.0 --port 3000'
-          for i in $(seq 1 60); do
-            if curl --fail --silent http://127.0.0.1:4182/blog/grafy-i-derevya-zadaniya-s-grafami-na-oge-po-informatike-2026 >/dev/null; then exit 0; fi
+          docker run -d --name landing-blog-pr --publish 127.0.0.1:4182:3000 --entrypoint sh landing-pr-builder -c 'node .github/tests/blog-api-fixture.cjs & export PORTAL_API_URL=http://127.0.0.1:4180 NEXT_TELEMETRY_DISABLED=1; npm run build && cp -R public .next/standalone/public && cp -R .next/static .next/standalone/.next/static && HOSTNAME=0.0.0.0 PORT=3000 node .next/standalone/server.js'
+          for i in $(seq 1 120); do
+            if curl --max-time 10 --fail --silent http://127.0.0.1:4182/blog/grafy-i-derevya-zadaniya-s-grafami-na-oge-po-informatike-2026 >/dev/null; then exit 0; fi
             sleep 2
           done
           docker logs landing-blog-pr
           exit 1
       - name: Verify blog practice and learning links
         run: python .github/tests/blog-learning-smoke.py
+      - name: Verify English optional analytics consent
+        run: python .github/tests/english-consent-smoke.py
+      - name: Verify isolated lead proxy contract
+        run: python .github/tests/english-api-smoke.py
       - name: Print local server diagnostics on failure
         if: failure()
         run: |

@@ -99,6 +99,7 @@ export async function Footer() {
               {tagline}
             </p>
             <Link href="/programmirovanie-na-russkom-za-rubezhom" className="block text-sm mb-3 text-[var(--color-brand)] underline underline-offset-4">Обучение на русском за рубежом</Link>
+            <Link href="/en" lang="en" hrefLang="en" className="block text-sm mb-3 text-[var(--color-brand)] underline underline-offset-4">English-language website</Link>
             <a href={`tel:${(settings.contact_phone || "+7 904 115-83-88").replace(/\s/g, "")}`} className="block text-sm text-[var(--color-text-muted)] hover:text-[var(--color-brand)] transition-colors mb-1">
               {settings.contact_phone || "+7 904 115-83-88"}
             </a>

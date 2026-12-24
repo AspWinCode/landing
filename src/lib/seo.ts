@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pairedAlternates } from "./languages";
 
 export function buildBreadcrumbJsonLd(crumbs: { name: string; url: string }[]) {
   return {
@@ -50,22 +51,24 @@ export function buildPageMetadata(
       ? seo.og_image.trim()
       : undefined;
 
+  const languages = pairedAlternates(defaults.canonical);
   return {
     title: { absolute: title },
     description,
     ...(keywords?.length ? { keywords } : {}),
-    alternates: { canonical: defaults.canonical },
+    alternates: { canonical: defaults.canonical, ...(languages ? {languages} : {}) },
     openGraph: {
       title,
       description,
       url: defaults.canonical,
-      ...(ogImage ? { images: [{ url: ogImage, width: 1200, height: 630 }] } : {}),
+      locale: "ru_RU", type: "website", siteName: "TirSkix Academy",
+      images: [{ url: ogImage || "https://tirskix-academy.com/opengraph-image", width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      ...(ogImage ? { images: [ogImage] } : {}),
+      images: [ogImage || "https://tirskix-academy.com/opengraph-image"],
     },
   };
 }

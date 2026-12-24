@@ -27,7 +27,7 @@ const jsonLd = {
   foundingDate: "2020",
   description: "Онлайн-школа программирования для детей и подростков 10–18 лет",
   address: { "@type": "PostalAddress", addressCountry: "RU" },
-  contactPoint: { "@type": "ContactPoint", contactType: "customer support", availableLanguage: "Russian" },
+  contactPoint: { "@type": "ContactPoint", contactType: "customer support", availableLanguage: ["Russian", "English"] },
 };
 
 const TEAM_COLORS = [

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPortalPosts } from "@/lib/portal";
+import { LANGUAGE_PAIRS, pairedAlternates } from "@/lib/languages";
 
 const BASE = "https://tirskix-academy.com";
 
@@ -42,5 +43,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticPages, ...blogPages];
+  const englishPages: MetadataRoute.Sitemap = LANGUAGE_PAIRS.map(([, en]) => ({
+    url: BASE + en, lastModified: now, changeFrequency: "monthly", priority: en === "/en" ? 0.9 : 0.8,
+  }));
+  return [...staticPages, ...englishPages, ...blogPages].map(page => {
+    const languages = pairedAlternates(page.url);
+    return languages ? {...page, alternates: {languages}} : page;
+  });
 }

@@ -1,12 +1,13 @@
 """Regression: the student document cannot be served by the site."""
 from playwright.sync_api import sync_playwright, expect
 from urllib.parse import urlencode
+import os
 
 base = "http://127.0.0.1:4179"
 asset = "/images/license.png"
 
 with sync_playwright() as p:
-    browser = p.chromium.launch()
+    browser = p.chromium.launch(**({"executable_path": os.environ["LANDING_TEST_CHROME"]} if os.getenv("LANDING_TEST_CHROME") else {}))
     context = browser.new_context()
     context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base + "/") else route.abort())
     page = context.new_page()

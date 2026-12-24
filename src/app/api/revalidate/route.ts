@@ -28,6 +28,7 @@ export async function POST(req: NextRequest) {
 
   if (!slug || slug === "*") {
     revalidatePath("/", "layout");
+    revalidatePath("/en", "layout");
     return NextResponse.json({ ok: true, revalidated: "all" });
   }
 

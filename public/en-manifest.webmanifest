@@ -1,0 +1,13 @@
+{
+  "name": "TirSkix Academy — Online coding for children",
+  "short_name": "TirSkix",
+  "description": "Live coding classes for school students.",
+  "start_url": "/en",
+  "scope": "/en",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7F23CC",
+  "icons": [{"src":"/icon.svg","sizes":"any","type":"image/svg+xml"}],
+  "categories": ["education"],
+  "lang": "en"
+}
